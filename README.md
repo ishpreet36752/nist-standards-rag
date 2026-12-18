@@ -2,7 +2,7 @@
 
 The prototype answers a narrow question for an engineer reviewing an authentication requirement. Which revision applies, and which passage supports the answer? The corpus contains two official snapshots of NIST SP 800-63B. The two questions cover a withdrawn revision and a final revision with a conditional requirement.
 
-[Candidate write-up](ASSIGNMENT.md) · [Download the PDF](ASSIGNMENT.pdf)
+[Try the public demo](https://ishpreet36752.github.io/nist-standards-rag/) · [Run and integrate the local API](INTEGRATION.md) · [Candidate write-up](ASSIGNMENT.md) · [Download the PDF](ASSIGNMENT.pdf)
 
 ## Experiment plan
 

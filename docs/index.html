@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay a regulatory RAG experiment with exact answers, sources, and a local integration API.">
+  <title>When the right rule isn’t enough · Regulatory RAG demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav aria-label="Page" class="bar">
+        <a class="identity" href="./"><span class="mark" aria-hidden="true">§</span> Regulatory RAG demo</a>
+        <div class="bar-links"><a href="#cases">Try the cases</a><a href="#integration">Integration</a></div>
+      </nav>
+      <div class="hero-copy">
+        <h1>When the right rule<br>isn’t enough</h1>
+        <p>See the passages a document assistant found, the answer it gave, and what changed after I added checks for when a rule applies.</p>
+        <a class="start" href="#cases">Explore the cases <span aria-hidden="true">↓</span></a>
+      </div>
+      <dl class="summary">
+        <div><dt>Questions you can replay</dt><dd>12</dd></div>
+        <div><dt>Correct decisions on this test set</dt><dd>12 / 12</dd></div>
+        <div><dt>Public source libraries</dt><dd>NIST + DGCA</dd></div>
+      </dl>
+    </div>
+  </header>
+  <main class="container">
+    <section id="cases" aria-labelledby="cases-title">
+      <div class="section-lead">
+        <h2 id="cases-title">Replay the experiments</h2>
+        <p>Choose a question to compare the saved answers and inspect exactly what each version retrieved. The aviation cases use a historical rule and a hypothetical operator.</p>
+      </div>
+      <p id="load-note" role="status">Loading the saved runs…</p>
+      <noscript><p>Enable JavaScript to explore the saved cases, or read the <a href="https://github.com/ishpreet36752/nist-standards-rag/blob/main/ASSIGNMENT.md">assignment write-up</a>.</p></noscript>
+      <div class="workbench" id="workbench" hidden>
+        <aside class="scenarios" aria-label="Choose a test case">
+          <div class="case-group"><h3>Aviation</h3><div id="dgca-cases"></div></div>
+          <div class="case-group"><h3>Digital sign-in</h3><div id="nist-cases"></div></div>
+        </aside>
+        <div class="inspection" id="inspection" aria-live="polite" aria-atomic="false">
+          <div class="question"><p class="eyebrow" id="case-library"></p><h3 id="case-title"></h3><p id="case-question"></p></div>
+          <div id="answers" class="answers"></div>
+        </div>
+      </div>
+    </section>
+    <section class="integration" id="integration" aria-labelledby="integration-title">
+      <div class="section-lead">
+        <h2 id="integration-title">Try it with your own question</h2>
+        <p>Run the API locally for fresh questions against the same public PDFs. It returns an answer status, the relevant facts, the citations, and the ranked passages as JSON.</p>
+      </div>
+      <div class="integration-grid">
+        <div class="integration-card">
+          <h3>Run the local service</h3>
+          <pre><code>python -m pip install -r requirements.txt
+python demo_server.py</code></pre>
+          <p>Open <code>127.0.0.1:8000</code> for the live form. The integration guide covers the aviation PDF, request and response fields, and where to connect your own document search.</p>
+          <a class="button" href="https://github.com/ishpreet36752/nist-standards-rag/blob/main/INTEGRATION.md">Read the integration guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="integration-card">
+          <h3>Example API request</h3>
+          <p>Use the selected example with <code>POST /api/answer</code>.</p>
+          <pre id="request-example" tabindex="0" aria-label="Example request">Select a saved case to see its request.</pre>
+        </div>
+      </div>
+      <form id="live-form" class="live-form" hidden>
+        <h3>Live local query</h3>
+        <p id="live-settings"></p>
+        <label for="library">Library</label>
+        <select id="library"></select>
+        <label for="question">Question</label>
+        <textarea id="question" required rows="4" maxlength="2000"></textarea>
+        <button type="submit" id="run-live">Run live query <span aria-hidden="true">→</span></button>
+        <p id="live-note" role="status"></p>
+        <div id="live-result" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+  <footer class="container footer">
+    <a href="https://github.com/ishpreet36752/nist-standards-rag/blob/main/ASSIGNMENT.pdf">Assignment PDF</a>
+    <a href="https://github.com/ishpreet36752/nist-standards-rag">Source code and run logs</a>
+  </footer>
+</body>
+</html>
