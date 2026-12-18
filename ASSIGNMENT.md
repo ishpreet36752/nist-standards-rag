@@ -44,14 +44,18 @@ The baseline indexed 724 text chunks from 209 PDF pages. It ranked both editions
 
 ## Where the weaker answer went wrong
 
-I checked the source page, indexed chunk, and exact prompt. Both minimums and their conditions arrived at rank one. The first visible error was in generation, where the model used the maximum-length recommendation and skipped the relevant minimum.
+I checked the source page, indexed chunk, and exact prompt. The governing condition arrived at rank one. The first visible error was in generation, where the model used the maximum-length recommendation and skipped the applicable minimum.
 
-I first replayed the scenario with only the verified clause, holding the question, prompt template, model, and decoding settings fixed. If the answer still missed the minimum, I would reconsider the role of the surrounding text and test how the model interprets the login path. The replay gave the correct minimum of 15. [Source-only replay](runs/evidence-current.json)
+I reran the same question with just the verified clause, using the same prompt template, model, and decoding settings. It returned 15. A repeated miss would have led me to test how the model inferred the login path. With the original top chunk alone, the direct answer stayed correct and the scenario answer gave eight and then said eight was disallowed. [Source-only replay](runs/evidence-current.json) · [Same-chunk control](runs/baseline-top-1.json)
 
-With only the same original rank-one chunk, the direct answer stayed correct. The scenario answer said the minimum was eight and then said eight was disallowed. With the original three chunks fixed, prompting the model to quote the rule first recovered the correct decision. The model still omitted the quote and chunk ID and dropped the word “only” from its explanation of the MFA condition. I would test paraphrases and both login paths before relying on that change. [Same-chunk control](runs/baseline-top-1.json) · [Prompt replay](runs/baseline-quote-first.json)
+## What changed and what improved
+
+The revised path identifies whether password-only sign-in is possible, then takes the threshold and citation from the applicable retrieved sentence. The optional-MFA question now returns **15** with the single-factor clause. The MFA-only control permits **eight** when the password is used exclusively with MFA. [Final run log](eval/decision-results.json)
+
+On the same twelve regression cases, correct delivered decisions rose from **9/12 to 12/12**, and verification blocks fell from **two to zero**. The final rerun answered the password-only paraphrase directly, cited the recommendation to support a maximum of **at least 64 characters**, and requested the missing private policy. I used this suite to develop the changes. [Before and after results](eval/DECISIONS.md)
 
 ## Why this matters in aviation
 
-A DGCA Civil Aviation Requirement on flight duty limitations identifies its revision on page one. Section 2.2 on page two describes a transition tied to approval of a particular operator’s scheme. A research assistant could retrieve the right revision, then still apply it incorrectly if it overlooked that approval condition. For a tool like Polaris Co-Pilot, I would test whether the answer cites the transition clause and asks for the operator’s approval status when the public documents leave it unresolved. [DGCA CAR, pages 1–2](https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1) · [Polaris Co-Pilot](https://www.polarisaviation.in/it-solution/polaris-co-pilot)
+The historical DGCA flight-duty transition in §2.2 depends on approval of an operator’s scheme. That fact plays the same role as the login path in the NIST example. In the unknown-approval test, the system cites §2.2 and asks for the operator’s approval record. [DGCA CAR §2.2](https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2) · [Polaris Co-Pilot](https://www.polarisaviation.in/it-solution/polaris-co-pilot)
 
 [Code, source PDFs, and complete run records](https://github.com/ishpreet36752/nist-standards-rag)
