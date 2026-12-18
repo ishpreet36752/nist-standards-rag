@@ -144,6 +144,8 @@ def applicability_answer(question, library, evidence, checked):
     else:
         candidate = {"status": decision.status, "answer": decision.answer, "citations": decision.citations}
         result = verify_candidate(candidate, evidence, question)
+        if result["status"] == "insufficient_evidence" and decision.follow_up:
+            result["answer"] += " " + decision.follow_up
         trace = {"origin": "audited_rule", "rule": decision.rule, "facts": decision.facts}
     return {**{key: result[key] for key in ("status", "answer", "citations", "errors")}, **trace}
 

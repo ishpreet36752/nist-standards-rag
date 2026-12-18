@@ -1,5 +1,7 @@
 # Citation support evaluation
 
+[Follow-up evaluation of the three remaining cases](DECISIONS.md)
+
 The previous hybrid run retrieved both governing passages. The archived subscriber answer had no citation, so the verifier withheld it. The edition comparison gave the right thresholds, but its final-edition quote described a supported maximum. This follow-up pairs each audited minimum-length claim with the sentence used to derive it. [Previous results](HYBRID.md) · [New run record](citation-grounded-results.json)
 
 ## Two corrected cases

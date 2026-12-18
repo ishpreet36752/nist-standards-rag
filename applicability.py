@@ -13,6 +13,18 @@ MFA_RULE = re.compile(
     r"authentication processes to be shorter but SHALL require them to be a minimum of "
     r"(?P<minimum>eight|\d+) characters in length\."
 )
+SUPPORTED_MAXIMUM_RULE = re.compile(
+    r"Verifiers and CSPs SHOULD permit a maximum password length of at least (?P<minimum>\d+) characters\."
+)
+SUPPORTED_MAXIMUM_QUESTION = re.compile(
+    r"\bmaximum (?:supported )?(?:password|passphrase) length\b|"
+    r"\bmaximum (?:supported )?length (?:should be supported )?(?:of|for) (?:a |the )?(?:password|passphrase)\b|"
+    r"\bminimum length (?:of|for) (?:a |the )?(?:password|passphrase)\b[^?.!]{0,80}\bmaximum length\b"
+)
+PRIVATE_POLICY_REFERENCE = re.compile(
+    r"\b(?:in|from|under|according to)\s+(?:[\w'-]+\s+){0,5}(?:private|internal)\s+"
+    r"(?:[\w'-]+\s+){0,5}policy\b"
+)
 ARCHIVED_VERIFIER_RULE = re.compile(
     r"Verifiers SHALL require subscriber-chosen memorized secrets to be at least "
     r"(?P<minimum>\d+) characters in length\."
@@ -41,6 +53,9 @@ SINGLE_PATH = re.compile(
     r"(?:(?:just|only) (?:a |the )?password|(?:a |the )?password (?:alone|by itself|without a second factor))\b|"
     r"\bpassword-only (?:login|sign-in) is (?:possible|allowed|supported)\b|"
     r"\b(?:password|passphrase) (?:is |as )?(?:the )?only thing the user supplies\b|"
+    r"\b(?:when|if) (?:it|the password|the passphrase) is the only (?:thing|credential|factor) "
+    r"(?:the )?(?:user|subscriber) (?:supplies|provides|presents)"
+    r"(?=\s*(?:to (?:prove|verify) (?:their|the user's) identity\b|[?.!]|$))|"
     r"\bpassword(?:s)? (?:can be |is |are )?used (?:alone|by itself)\b"
 )
 MFA_ONLY_PATH = re.compile(
@@ -64,7 +79,8 @@ NUMBER_WORDS = {"six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
 PROPOSED_LENGTH = re.compile(rf"\b(\d+|{'|'.join(NUMBER_WORDS)})[- ]characters?\b")
 POSITIVE_LENGTH_QUESTION = re.compile(
     rf"\bcan (?:we|i|the verifier) set\b|\bis (?:an? )?(?:\d+|{'|'.join(NUMBER_WORDS)})[- ]characters?"
-    r"(?: (?:password |passphrase )?minimum| (?:password|passphrase))? (?:sufficient|long enough|permitted)\?"
+    r"(?: (?:password |passphrase )?minimum| (?:password|passphrase))? (?:sufficient|long enough|permitted)"
+    r"(?=\s*(?:\?|(?:when|if)\b))"
 )
 DGCA_REVISION = re.compile(r"\b(?:revision|rev\.?)\s*(\d+)\b")
 
@@ -76,6 +92,7 @@ class RuleDecision:
     status: str
     answer: str
     citations: list[dict[str, str]]
+    follow_up: str | None = None
 
 
 def normalize_question(text):
@@ -129,6 +146,17 @@ def password_decision(text, evidence):
     else:
         answer = f"{prefix}NIST SP 800-63B-4 permits a minimum of {minimum} characters when the password is only used as part of MFA."
     return RuleDecision("nist_password_length", facts, "answered", answer, [selected[1]])
+
+
+def supported_maximum_decision(evidence):
+    facts = {"requested_limit": "supported_maximum"}
+    clause = clause_in_context(evidence, "current", 25, SUPPORTED_MAXIMUM_RULE)
+    if clause is None:
+        return RuleDecision("nist_supported_maximum", facts, "insufficient_evidence", "The supported maximum clause is missing.", [])
+    length = numeric(clause[0]["minimum"])
+    answer = (f"NIST SP 800-63B-4 recommends supporting a maximum password length of at least {length} characters. "
+              "That figure is a lower bound on the supported maximum.")
+    return RuleDecision("nist_supported_maximum", facts, "answered", answer, [clause[1]])
 
 
 def archived_password_decision(evidence, *, compare):
@@ -185,6 +213,14 @@ def approval_decision(text, evidence):
 
 def decide_applicability(question, library, evidence, requested_editions):
     text = normalize_question(question)
+    if library == "nist":
+        if requested_editions == {"current"} and SUPPORTED_MAXIMUM_QUESTION.search(text):
+            return supported_maximum_decision(evidence)
+        if (not requested_editions and PRIVATE_POLICY_REFERENCE.search(text)
+                and all(hit["revision"] in {"current", "archived"} for hit in evidence)):
+            return RuleDecision("private_policy_source_request", {"source_scope": "public_nist"},
+                                "insufficient_evidence", "The organization's policy is required.", [],
+                                follow_up="Please share the relevant excerpt of the private policy so I can check what it requires.")
     if (library == "nist" and "maximum" not in text
             and re.search(r"\b(?:minimum|long enough|characters? (?:enough|permitted|sufficient)|at least)\b", text)):
         if requested_editions == {"current"} and re.search(r"\b(?:password|passphrase)s?\b", text):

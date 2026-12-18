@@ -24,6 +24,48 @@ class PasswordApplicabilityTests(unittest.TestCase):
         self.assertIn("15 characters", result["answer"])
         self.assertIn("single-factor authentication", result["citations"][0]["quote"])
 
+    def test_password_only_paraphrase_rejects_twelve_directly(self):
+        result = self.answer("Using SP 800-63B-4, is a 12-character passphrase long enough when it is the only thing the user supplies to prove their identity?")
+        self.assertEqual(result["status"], "answered")
+        self.assertTrue(result["answer"].startswith("No."))
+        self.assertIn("at least 15 characters", result["answer"])
+        self.assertIn("single-factor authentication", result["citations"][0]["quote"])
+
+    def test_an_input_field_alone_does_not_establish_password_only_sign_in(self):
+        result = self.answer("Under SP 800-63B-4, is a 12-character passphrase long enough when it is the only thing the user supplies on the first screen?")
+        self.assertEqual(result["status"], "needs_clarification")
+
+    def test_supported_maximum_cites_the_capacity_recommendation(self):
+        result = self.answer("Under SP 800-63B-4, is 64 characters the minimum length of a password, or is it the recommended minimum supported maximum length?")
+        self.assertEqual(result["status"], "answered")
+        self.assertIn("at least 64 characters", result["answer"])
+        self.assertIn("lower bound", result["answer"])
+        self.assertIn("SHOULD permit a maximum password length", result["citations"][0]["quote"])
+        self.assertEqual(result["citations"][0]["pdf_page"], 25)
+
+    def test_supported_maximum_requires_its_own_clause(self):
+        evidence = [{**self.evidence[0], "text": self.evidence[0]["text"].split("2. Verifiers and CSPs SHOULD permit")[0]}]
+        result = self.answer("Under SP 800-63B-4, what maximum password length should be supported?", evidence)
+        self.assertEqual(result["status"], "insufficient_evidence")
+        self.assertEqual(result["citations"], [])
+
+    def test_non_password_maximum_uses_the_regular_path(self):
+        result = self.answer("Under SP 800-63B-4, what is the maximum length of a web session after password sign-in?")
+        self.assertEqual(result["origin"], "citation_checked")
+
+    def test_private_policy_question_requests_the_missing_source_without_a_citation(self):
+        result = self.answer("What is the password-rotation interval in our internal access policy?")
+        self.assertEqual(result["status"], "insufficient_evidence")
+        self.assertIn("share the relevant excerpt of the private policy", result["answer"])
+        self.assertEqual(result["citations"], [])
+
+    def test_private_policy_draft_and_actual_policy_evidence_use_the_regular_path(self):
+        draft = self.answer("Can you draft an internal password policy?")
+        available = self.answer("What interval is specified in our internal access policy?",
+                                [{**self.evidence[0], "revision": "private-policy"}])
+        self.assertEqual(draft["origin"], "citation_checked")
+        self.assertEqual(available["origin"], "citation_checked")
+
     def test_when_mfa_is_universal_eight_is_permitted_and_the_condition_is_cited(self):
         result = self.answer("Under SP 800-63B-4, MFA is mandatory for every password login. Is an eight-character minimum sufficient?")
         self.assertEqual(result["facts"], {"password_path": "mfa_only"})

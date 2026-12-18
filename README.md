@@ -53,7 +53,7 @@ python eval_suite.py --output .runtime/local-eval-results.json
 
 `--fetch-dgca` downloads the official PDF and checks its SHA-256. You can also save the [official snapshot](https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView) to `data/dgca-fdtl-issue-iii-rev-2.pdf` and let the evaluator check it. The two DGCA questions are historical reading exercises about the named revision. Run with `--retrieve-only` and a separate output path to inspect evidence coverage without the model. Results retain the ranked chunk IDs, source pages, hashes, and both model outputs.
 
-The checked path validates quote text and the explicitly requested edition. The applicability path adds audited logic for the NIST password-length clause and the historical DGCA scheme-approval transition, using the retrieved text and scenario facts. It falls back to the checked answer outside those clauses. [Three-way comparison](eval/APPLICABILITY.md) · [Original two-arm results](eval/RESULTS.md)
+The checked path validates quote text and the explicitly requested edition. The applicability path adds audited logic for NIST password lengths and the historical DGCA scheme-approval transition. A request for an existing private policy in the public NIST library yields a request for the relevant excerpt. Other questions use the checked answer. [Three-way comparison](eval/APPLICABILITY.md) · [Original two-arm results](eval/RESULTS.md)
 
 By default, `eval_suite.py` runs all three paths. `--replay-model-arms <run-file>` can combine a separately captured baseline and checked run with the applicability path after verifying the fixture, settings, ranked evidence, and publication hashes.
 
@@ -71,7 +71,7 @@ python hybrid_eval.py --compare-retrieval --output .runtime/local-hybrid-retriev
 python hybrid_eval.py --variant terminology --output .runtime/local-hybrid-answers.json
 ```
 
-[Retrieval results and end-to-end comparison](eval/HYBRID.md) · [Follow-up citation support evaluation](eval/CITATIONS.md) · [Embedding model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) · [Cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a)
+[Retrieval results and end-to-end comparison](eval/HYBRID.md) · [Citation support evaluation](eval/CITATIONS.md) · [Latest response evaluation](eval/DECISIONS.md) · [Embedding model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) · [Cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a)
 
 `hybrid_eval.py --replay-model-arms <run-file> --output <path>` reruns retrieval and the applicability path against previously captured model responses. It checks retrieval-model hashes, the fixture, generation settings, the ranked evidence, and the source snapshots before reusing those responses.
 
