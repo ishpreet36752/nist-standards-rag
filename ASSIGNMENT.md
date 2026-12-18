@@ -16,7 +16,7 @@ The baseline indexed 724 text chunks from 209 PDF pages. It ranked both editions
 
 **Retrieved evidence**
 
-- **Rank 1** `current-p025-w106`, PDF p. 25, §3.1.1.2. The passage specifies “a minimum of 15 characters in length” for single-factor use and limits the shorter minimum to passwords “only used as part of multi-factor authentication processes”.
+- **Rank 1** `current-p025-w106`, PDF p. 25, §3.1.1.2. The rule sets a “minimum of 15 characters” for passwords used as a single factor.
 - **Ranks 2 and 3** `current-p128-w000` and `current-p128-w106`. The overlapping change-log passages note the increase in the single-factor minimum. [Full retrieved chunks](runs/baseline-direct.json)
 
 **Verbatim answer**
@@ -33,22 +33,22 @@ The baseline indexed 724 text chunks from 209 PDF pages. It ranked both editions
 
 **Retrieved evidence**
 
-- **Rank 1** `current-p025-w106`. The same passage reached the model, including the two minimums and a separate maximum-length recommendation.
+- **Rank 1** `current-p025-w106`, PDF p. 25, §3.1.1.2. The rule permits an eight-character minimum for passwords “only used as part of multi-factor authentication processes”. The next item recommends a “maximum password length of at least 64 characters”.
 - **Ranks 2 and 3** `current-p098-w212` discusses password length and threat models. `archived-p064-w000` discusses reauthentication timeouts. [Full retrieved chunks](runs/baseline.json)
 
 **Verbatim answer**
 
 > The evidence provided does not directly address the question of setting the password minimum to eight characters. The document mentions that password verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters, but it does not specify a minimum length requirement. Therefore, the answer is missing.
 
-**My judgment.** The maximum-length recommendation is real. The answer missed the applicable minimum immediately above it. Since users can sign in with a password alone, the minimum for that path is 15 characters. [NIST §3.1.1.2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25)
+**My judgment.** The model correctly reported the maximum-length recommendation and missed the applicable minimum. Because users can sign in with a password alone, the answer is no. That path requires at least 15 characters. [NIST §3.1.1.2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25)
 
 ## Where the weaker answer went wrong
 
-I checked the source page, the indexed chunk, and the exact model input. The full clause survived extraction and arrived at rank one. The first visible error was in generation. The model used the maximum-length recommendation and overlooked the minimum and its condition in the same passage.
+I checked the source page, indexed chunk, and exact prompt. Both minimums and their conditions arrived at rank one. The first visible error was in generation, where the model used the maximum-length recommendation and skipped the relevant minimum.
 
-My first experiment was to replay the scenario with only the verified clause, holding the question, prompt template, model, and decoding settings fixed. A repeated error would have weakened the hypothesis that the original evidence context contributed and led me to test how the model maps optional MFA to password-only login. The replay gave the correct minimum of 15. [Source-only replay](runs/evidence-current.json)
+I first replayed the scenario with only the verified clause, holding the question, prompt template, model, and decoding settings fixed. If the answer still missed the minimum, I would reconsider the role of the surrounding text and test how the model interprets the login path. The replay gave the correct minimum of 15. [Source-only replay](runs/evidence-current.json)
 
-I then gave both questions the same original rank-one chunk on its own. The direct question still got 15. The scenario answer said eight and then contradicted itself by saying eight was disallowed. Removing the other chunks was insufficient. Asking for a quotation before the answer, with the original three chunks fixed, recovered the correct decision, but the model still omitted the quotation and chunk ID. I would check whether that improvement holds across several paraphrases and both login paths before treating it as a reliable fix. [Same-chunk control](runs/baseline-top-1.json) · [Prompt replay](runs/baseline-quote-first.json)
+With only the same original rank-one chunk, the direct answer stayed correct. The scenario answer said the minimum was eight and then said eight was disallowed. With the original three chunks fixed, prompting the model to quote the rule first recovered the correct decision. The model still omitted the quote and chunk ID and dropped the word “only” from its explanation of the MFA condition. I would test paraphrases and both login paths before relying on that change. [Same-chunk control](runs/baseline-top-1.json) · [Prompt replay](runs/baseline-quote-first.json)
 
 ## Why this matters in aviation
 
