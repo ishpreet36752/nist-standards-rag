@@ -1,72 +1,88 @@
-# How My Assistant Misread a Rule
+# How a Document Assistant Misread a Rule
 
 Polaris Aviation candidate assignment
 
-## What I built
+I built a small assistant to answer sign-in questions from two editions of a public standard. I wanted to know whether it could find the right rule, apply it to a real question, and show a source a reviewer could check. An airline compliance team faces the same problem when deciding which version of a rule applies and whether the operator meets its conditions. [Polaris Co-Pilot](https://www.polarisaviation.in/it-solution/polaris-co-pilot)
 
-I built a small assistant that answers sign-in questions using two editions of a NIST guide. I chose the documents and saved exactly which passages the model saw and what it answered, so I could trace mistakes. I used an AI coding assistant to implement and run the prototype.
+I chose the documents and decided to save the exact search results, text sent to the model, and answers for each run. That let me replay a failure by changing one thing at a time. I used an AI coding assistant to implement and run the prototype. The three day labels organize the phases of the project.
 
-## Why I built it
+## Day 1 Build the assistant and record a baseline
 
-I wanted to know if the assistant could apply a rule it had found. An airline compliance team needs the right rule, the conditions that make it apply, and a source to show a reviewer. Polaris Co-Pilot helps teams research aviation rules with source references. [Polaris Co-Pilot](https://www.polarisaviation.in/it-solution/polaris-co-pilot)
+Source PDFs → Searchable passages → Top three in the prompt → Model answer
 
-## Terms that help read the examples
+- **Prepare the sources.** I saved the withdrawn edition and the final **NIST SP 800-63B-4**, Revision 4 of a U.S. National Institute of Standards and Technology publication on digital sign-in. I recorded each file’s fingerprint so a rerun could verify it was reading the same PDF.
+- **Split and search.** I extracted 209 pages into 724 short passages, or **chunks**. Each passage held up to 130 words from one page. Neighbors shared 24 words to help keep sentences near a boundary together. The first search used **TF-IDF**, which gives distinctive words and two-word phrases more weight.
+- **Pass the evidence to the model.** A small local Qwen model received the question, the three highest-ranked passages, and instructions to answer from that evidence and cite a passage ID. This is **retrieval-augmented generation (RAG)**. Search supplies the reading material and the model writes from it. [Code and run instructions](README.md)
 
-- **RAG** means retrieval-augmented generation. Search finds short passages called **chunks**, and the model uses them to answer. **Rank one** is the first search result.
-- **NIST SP 800-63B-4** is Revision 4 of a U.S. National Institute of Standards and Technology Special Publication on digital sign-in. The archived edition is the earlier version.
-- **Passage IDs** let me replay the search. `current-p025-w106` means the final edition, PDF page 25, starting after the first 106 words. `current-p128-w000` starts at the beginning of PDF page 128, the change log. A **citation** points to the source page and section (§).
-- **MFA** means using more than one factor to sign in, such as a password and an authenticator code. A **CSP** is a credential service provider, the service that issues or manages login credentials.
+**How to read the logs.** The instructions say “Answer the question using only the evidence below.” The prompt labels each passage with its edition, PDF page and ID. `current-p025-w106` starts after 106 extracted words on page 25 of the final PDF. `current-p128-w000` begins at the first word on page 128, the change log. A reviewer can use the ID to match the model’s input to the source page.
 
-## Day 1 Build and record the first answers
-
-The day labels group the work into three phases. I split 209 PDF pages into 724 passages. I ranked them with TF-IDF, a keyword search that gives extra weight to distinctive words. A local Qwen model received the top three. I saved the passages and its answer.
-
-**Question the system answered well**
+### Question the system answered well
 
 > Under NIST SP 800-63B-4, what is the minimum length of a password used as a single-factor authentication mechanism?
 
-**Retrieved evidence**
-
-- **Rank 1** `current-p025-w106`, PDF p. 25, §3.1.1.2. The rule sets a “minimum of 15 characters” for passwords used as a single factor.
-- **Ranks 2 and 3** `current-p128-w000` and `current-p128-w106`. The overlapping change-log passages note the increase in the single-factor minimum. [Full retrieved chunks](runs/baseline-direct.json)
+**Retrieved evidence.** Rank 1 was `current-p025-w106`, §3.1.1.2. Its password-only rule says “a minimum of 15 characters in length.” Ranks 2 and 3, `current-p128-w000` and `current-p128-w106`, were overlapping change-log excerpts mentioning the increase. [Exact prompt and passages](runs/baseline-direct.json)
 
 **Verbatim answer**
 
 > The minimum length of a password used as a single-factor authentication mechanism, as per NIST SP 800-63B-4, is 15 characters.
 
-**My judgment.** The answer gave the right number for password-only sign-in. It omitted the requested passage ID. [NIST §3.1.1.2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25)
+**My judgment.** The rule on page 25 supports the answer. The model gave the correct minimum and omitted the requested passage ID. [NIST §3.1.1.2, PDF page 25](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25)
 
-## Question the system handled poorly
+## Day 2 Trace the failure from source to answer
 
-**Question**
+**Question the system handled poorly**
 
 > Under SP 800-63B-4, users can enable MFA, but they can still sign in with just a password. Can we set the password minimum to eight characters?
 
-**Retrieved evidence**
+**MFA** means multi-factor authentication, such as signing in with a password and an authenticator code. The deciding fact is that users in this question can still sign in with a password alone.
 
-- **Rank 1** `current-p025-w106`, PDF p. 25, §3.1.1.2. The passage gives the 15-character password-only minimum. It permits eight characters for passwords “only used as part of multi-factor authentication processes”. The next item recommends a “maximum password length of at least 64 characters”.
-- **Ranks 2 and 3** `current-p098-w212` discusses password length and threat models. `archived-p064-w000` discusses reauthentication timeouts. [Full retrieved chunks](runs/baseline.json)
+**Retrieved evidence.** The same passage, `current-p025-w106`, ranked first and reached the model. It contained all three of these lines of guidance. [Source page](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25)
+
+| When the rule applies | What the top passage says |
+| --- | --- |
+| Password works on its own | A “minimum of 15 characters” is required. |
+| Password works only with MFA | Passwords “only used as part of multi-factor authentication processes” may have “a minimum of eight characters”. |
+| Long passwords the system should accept | It should permit a “maximum password length of at least 64 characters”. |
+
+The other hits were `current-p098-w212`, on password length and threats, and `archived-p064-w000`, on sign-in timeouts. [Exact prompt and all three passages](runs/baseline.json)
 
 **Verbatim answer**
 
 > The evidence provided does not directly address the question of setting the password minimum to eight characters. The document mentions that password verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters, but it does not specify a minimum length requirement. Therefore, the answer is missing.
 
-**My judgment.** The model picked up the recommendation about the longest password the system should support. It missed the minimum for this case. Users can still sign in with a password alone, so that path requires at least 15 characters. [NIST §3.1.1.2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25)
+**My judgment.** The answer picked up the 64-character recommendation about how long a password the system should accept. It missed the 15-character minimum that applies when password-only sign-in is possible. **CSPs** are credential service providers, the organizations or services that manage sign-in credentials.
 
-## Day 2 Find where the answer went wrong
+### Where it first went wrong and how I tested it
 
-I traced the rule from the PDF to the exact text sent to the model. The rule arrived first. The error appeared when the model wrote its answer and chose the wrong part of the passage.
+I followed the governing sentence from the PDF to the ranked results and into the exact prompt. It survived every step. The first observable error was in the answer’s use of that sentence.
 
-With just the relevant clause, the same model answered 15. If it had still failed, I would have tested how it interpreted the sign-in scenario. With the entire top passage, the direct answer stayed correct and the scenario answer contradicted itself. [First test](runs/evidence-current.json) · [Same-passage test](runs/baseline-top-1.json)
+- **First replay.** I kept the question, model and instructions fixed and supplied only the verified minimum-length rule. It ruled out eight and gave 15. If it had still failed with that rule alone, I would have tested whether the model understood that MFA was optional. [Clause-only replay](runs/evidence-current.json)
+- **Same evidence, two questions.** With the complete top passage and the other two passages removed, the direct question still got 15. The scenario answer said the minimum was eight and then said eight was disallowed. The failure could recur even without the lower-ranked hits. [One-passage replay](runs/baseline-top-1.json)
+- **Same evidence, different instruction.** Asking the model to quote the rule first produced the right decision on the original three passages. It still omitted the quote and passage ID. [Prompt-only replay](runs/baseline-quote-first.json)
 
-I built twelve repeatable tests. The baseline scored **3/12**. Requiring a verified citation dropped that to **2/12**. The check also blocked a correct answer with a missing citation. [First evaluation](eval/RESULTS.md)
+## Day 3 Change the decision path and rerun the tests
 
-## Day 3 Fix the decisions and rerun the tests
+**Apply the condition before choosing a number.** I added explicit code for the clauses I had reviewed. It checks whether password-only sign-in is possible, then reads the number and quote from the matching sentence. Optional MFA returns 15. When a password is used exclusively with MFA, eight may be allowed. If the login path is unclear, the system can ask which path users have. Other questions use the citation-checked model response. [Three-way evaluation](eval/APPLICABILITY.md)
 
-I made the system check the sign-in facts first and take the number and citation from the same rule. Optional MFA now returns **15** because password-only sign-in is still possible. The MFA-only test permits eight. I also combined keyword search with search by meaning, filtered by edition, and used the archive’s term “memorized secret” to rank older passages. The required evidence reached the top three in **11 of 11** cases with a source, up from **7 of 11**. [Search comparison](eval/HYBRID.md)
+**Fix search where it missed a rule.** The archived eight-character rule for a user-chosen password ranked fourth, just outside the prompt. I combined keyword matching with search by related meaning, reserved a slot per edition for comparisons, and used the archive’s term “memorized secret” to reorder its results. Reordering with a general-purpose model dropped evidence coverage from **10/11 to 6/11**. The selected version put all required passages in the top three for **11/11** questions with known sources, up from **7/11** at baseline. [Search comparison](eval/HYBRID.md)
 
-On the same twelve cases, the score reached **9/12**, then **12/12** after the system answered a reworded password-only question directly, cited the recommendation to support a maximum of at least 64 characters, and asked for the missing private policy. [Final results](eval/DECISIONS.md) · [Run log](eval/decision-results.json)
+**Check what the quote supports.** A quote can be genuine and still support the wrong claim. In the edition comparison, the citation checker accepted a real sentence about the 64-character supported maximum beside a claim about the 15-character minimum. Reading the number and quote from the same retrieved rule fixed that mismatch and let the system cite the archived eight-character answer. That pairing covers the clauses I coded. The general checker still verifies that the quoted words appear in a retrieved passage. [Citation comparison](eval/CITATIONS.md)
 
-The aviation test uses a historical flight-duty rule from India’s Directorate General of Civil Aviation (DGCA). The assistant found the rule and asked for the record showing whether the airline’s plan had been approved. [DGCA rule, §2.2](https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2)
+### What the twelve tests showed
 
-[Code, source PDFs, and complete run records](https://github.com/ishpreet36752/nist-standards-rag)
+| Version tested | Correct decisions |
+| --- | --- |
+| Original search and model | 3/12 |
+| Required a verified quote. A correct draft was withheld. | 2/12 |
+| Added explicit checks for which rule applies | 6/12 |
+| Improved search across editions | 8/12 |
+| Paired each tested minimum with its own quote | 9/12 |
+| Fixed the password-only rewording, supported maximum and private policy request | **12/12** |
+
+I reviewed what the system delivered against the expected decisions. The final run gave verified quotes for all **11 cases with a source** and requested the private policy in the remaining case. I used these cases to guide the fixes. My next test would use an unseen rule with a date-based exception and vary how the deciding date is stated. [First evaluation](eval/RESULTS.md) · [Final evaluation](eval/DECISIONS.md) · [Complete run](eval/decision-results.json)
+
+### What this means for aviation
+
+I tested a historical flight-duty rule from India’s Directorate General of Civil Aviation (DGCA) with a hypothetical airline. The rule (§2.2) ties the transition to the approval of the airline’s flight-duty plan. With approval still pending in the test, the assistant explained when the older requirements could continue. With approval status unknown, it cited the rule and asked for the missing record. [DGCA rule, PDF page 2](https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2) · [Aviation notes](AVIATION.md)
+
+> Please provide the operator's DGCA scheme approval record, including whether and when approval was granted, to establish its status at the date in question.
