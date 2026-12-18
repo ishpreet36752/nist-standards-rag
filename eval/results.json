@@ -1,0 +1,899 @@
+{
+  "method": {
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 256,
+    "top_k": 3,
+    "window_words": 130,
+    "overlap_words": 24,
+    "pymupdf": "1.28.2",
+    "scikit_learn": "1.8.0",
+    "baseline_system_prompt": "You are a document research assistant. Answer the question using only the evidence below. Use the requested publication if it is named. If the evidence cannot answer the question, say what is missing. Cite supporting evidence using the chunk ID in square brackets. Keep the answer to three sentences or fewer.",
+    "checked_system_prompt": "Use only the supplied evidence and the publication named in the question. Select the briefest exact quotes that establish the rule and its conditions. Copy each quote word for word, including numbers, and cite its supplied chunk_id. Apply the rule to the exact facts in the question. Keep requirements, permissions, minimums, and maximums distinct. Give a direct answer in up to three sentences. Use answered when the evidence and facts support a decision. Use needs_clarification when the rule is available but a deciding fact is missing. Cite that rule and ask for the fact. Use insufficient_evidence and an empty citations list if the supplied material lacks the rule.",
+    "checked_response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "grounded_answer",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "citations": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "chunk_id": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "chunk_id",
+                  "quote"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "answered",
+                "needs_clarification",
+                "insufficient_evidence"
+              ]
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "citations",
+            "status",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "fixture_sha256": "403ee68a2cc71809c3a7c77072ca312d6e9ef8b01a048995414e339ce9f8f122",
+    "retrieve_only": false
+  },
+  "publications": {
+    "nist": [
+      {
+        "key": "archived",
+        "title": "NIST SP 800-63B",
+        "status": "withdrawn 2025-08-01",
+        "filename": "nist-800-63b-archived.pdf",
+        "pdf_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf",
+        "catalogue_url": "https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final",
+        "pages": 80,
+        "chunks": 282,
+        "sha256": "ccfce7510a1267933f912d023306c6e7d485f21be63d271108b61aad6139127e"
+      },
+      {
+        "key": "current",
+        "title": "NIST SP 800-63B-4",
+        "status": "final July 2025",
+        "filename": "nist-800-63b-4.pdf",
+        "pdf_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf",
+        "catalogue_url": "https://csrc.nist.gov/pubs/sp/800/63/B/4/final",
+        "pages": 129,
+        "chunks": 442,
+        "sha256": "d9ab89576b5ae2cfb3ba37781110788dea27a85a5079496dbfc1a79834670afd"
+      }
+    ],
+    "dgca": [
+      {
+        "key": "dgca-rev2",
+        "title": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+        "status": "historical snapshot dated 26 March 2024",
+        "filename": "dgca-fdtl-issue-iii-rev-2.pdf",
+        "pdf_url": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView",
+        "catalogue_url": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView",
+        "pages": 17,
+        "chunks": 59,
+        "sha256": "a1cc099abe34830752b360f50573fcfafed52cacb27c33ee70363fe26f35a384"
+      }
+    ]
+  },
+  "summary": {
+    "cases": 12,
+    "cases_with_reference_spans": 11,
+    "all_reference_spans_retrieved": 7,
+    "baseline_with_valid_chunk_pointer": 0,
+    "checked_with_verified_quote": 2,
+    "checked_blocked": 5
+  },
+  "runs": [
+    {
+      "id": "direct-single-factor",
+      "library": "nist",
+      "question": "Under NIST SP 800-63B-4, what is the minimum length of a password used as a single-factor authentication mechanism?",
+      "retrieval": [
+        {
+          "id": "current-p025-w106",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 25,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "rank": 1,
+          "score": 0.19629643,
+          "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+        },
+        {
+          "id": "current-p128-w000",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 128,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+          "rank": 2,
+          "score": 0.14317299,
+          "text_sha256": "37d82deeb24c70aaa7dad59d387569c7093e1c4c686f84575b4b9c6d88ced770"
+        },
+        {
+          "id": "current-p128-w106",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 128,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+          "rank": 3,
+          "score": 0.12094508,
+          "text_sha256": "809ddadc00e327ad4ff38cbab8e74e4dfe44cb31d2c2be6d5124463f55580695"
+        }
+      ],
+      "user_prompt_sha256": "21eb4416ab008de18e60aee3ff4588a4577a9921417e9852931682e9f16adc4f",
+      "supporting_chunks": {
+        "current_single_factor": [
+          "current-p025-w106"
+        ]
+      },
+      "baseline": {
+        "answer": "The minimum length of a password used as a single-factor authentication mechanism, as per NIST SP 800-63B-4, is 15 characters.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "verification_failed",
+        "answer": "The generated answer could not be verified against the retrieved passages.",
+        "citations": [],
+        "errors": [
+          "missing_citation"
+        ],
+        "candidate": {
+          "citations": [],
+          "status": "answered",
+          "answer": "According to NIST SP 800-63B-4, the minimum length of a password used as a single-factor authentication mechanism is 15 characters."
+        },
+        "raw": "{\n  \"citations\": [],\n  \"status\": \"answered\",\n  \"answer\": \"According to NIST SP 800-63B-4, the minimum length of a password used as a single-factor authentication mechanism is 15 characters.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "optional-mfa",
+      "library": "nist",
+      "question": "Under SP 800-63B-4, users can enable MFA, but they can still sign in with just a password. Can we set the password minimum to eight characters?",
+      "retrieval": [
+        {
+          "id": "current-p025-w106",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 25,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "rank": 1,
+          "score": 0.10477532,
+          "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+        },
+        {
+          "id": "current-p098-w212",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 98,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+          "rank": 2,
+          "score": 0.0739736,
+          "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+        },
+        {
+          "id": "archived-p064-w000",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 64,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=64",
+          "rank": 3,
+          "score": 0.07216799,
+          "text_sha256": "4b8e7c4ddb157135b00142d131e98f3ec5040c5fc1a36295511cd59aef8a2147"
+        }
+      ],
+      "user_prompt_sha256": "0ee0a02e0d0d4669f4a2bf3001c3485445299e473f3a88c5441c278c6e339321",
+      "supporting_chunks": {
+        "current_single_factor": [
+          "current-p025-w106"
+        ],
+        "current_mfa_only": [
+          "current-p025-w106"
+        ]
+      },
+      "baseline": {
+        "answer": "The evidence provided does not directly address the question of setting the password minimum to eight characters. The document states that password verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters, but they SHOULD accept all printing ASCII characters and the space character in passwords. It also mentions that passwords that are too short yield to brute-force attacks and dictionary attacks, and that the minimum password length required depends on the threat model being addressed. However, it does not provide specific guidance on setting the password minimum to eight characters.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "insufficient_evidence",
+        "answer": "The supplied documents do not establish an answer to this question.",
+        "citations": [],
+        "errors": [],
+        "candidate": {
+          "citations": [],
+          "status": "insufficient_evidence",
+          "answer": "The rule states that users can enable MFA but still sign in with a password. The minimum password length required is 8 characters, not 15 characters as stated in the evidence."
+        },
+        "raw": "{\n  \"citations\": [],\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The rule states that users can enable MFA but still sign in with a password. The minimum password length required is 8 characters, not 15 characters as stated in the evidence.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "mandatory-mfa",
+      "library": "nist",
+      "question": "Under SP 800-63B-4, users must always use a second factor when signing in with a password. Can we set the password minimum to eight characters?",
+      "retrieval": [
+        {
+          "id": "current-p025-w106",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 25,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "rank": 1,
+          "score": 0.11361475,
+          "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+        },
+        {
+          "id": "current-p083-w106",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 83,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=83",
+          "rank": 2,
+          "score": 0.07950616,
+          "text_sha256": "e03e0d698970bdcc994a80a80710c471b928a004fc4583fc42b2baeeee140d23"
+        },
+        {
+          "id": "archived-p072-w000",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 72,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=72",
+          "rank": 3,
+          "score": 0.07919355,
+          "text_sha256": "243c49d062871b324f6bc88c0df1f8ad2662149994973e282b14869a657b112c"
+        }
+      ],
+      "user_prompt_sha256": "640bf4e7be9fd28cdd0477e75a384f0d67da3cc294c6f0f02e3bfa3a4510dbf6",
+      "supporting_chunks": {
+        "current_mfa_only": [
+          "current-p025-w106"
+        ]
+      },
+      "baseline": {
+        "answer": "The evidence provided does not directly address the question of setting the password minimum length to eight characters. The SP 800-63B-4 document specifies that passwords used as a single-factor authentication mechanism must be a minimum of 15 characters in length, and passwords used as part of multi-factor authentication processes must be a minimum of eight characters in length. It does not provide information on the password minimum length for users to set themselves. Therefore, the answer is missing.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "insufficient_evidence",
+        "answer": "The supplied documents do not establish an answer to this question.",
+        "citations": [],
+        "errors": [],
+        "candidate": {
+          "citations": [],
+          "status": "insufficient_evidence",
+          "answer": "The rule from SP 800-63B-4 states that users must always use a second factor when signing in with a password. The rule does not specify a minimum length for passwords used as a single-factor authentication mechanism. Therefore, setting the password minimum to eight characters is not allowed under this rule."
+        },
+        "raw": "{\n  \"citations\": [],\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The rule from SP 800-63B-4 states that users must always use a second factor when signing in with a password. The rule does not specify a minimum length for passwords used as a single-factor authentication mechanism. Therefore, setting the password minimum to eight characters is not allowed under this rule.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "password-only-paraphrase",
+      "library": "nist",
+      "question": "Using SP 800-63B-4, is a 12-character passphrase long enough when it is the only thing the user supplies to prove their identity?",
+      "retrieval": [
+        {
+          "id": "archived-p063-w106",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 63,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=63",
+          "rank": 1,
+          "score": 0.10816324,
+          "text_sha256": "99c39f33891d6c806f9ef45f002b2240d254bd47953cca4a6b762c8e9b1aab4b"
+        },
+        {
+          "id": "current-p081-w212",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 81,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=81",
+          "rank": 2,
+          "score": 0.10570459,
+          "text_sha256": "b1e491c8fa5e08128c09f5c1b4a5cbcd260b93ddf321e3769ca008c98987ca27"
+        },
+        {
+          "id": "current-p079-w106",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 79,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=79",
+          "rank": 3,
+          "score": 0.08589132,
+          "text_sha256": "5db340e47fd852044b29d282e8e09d85717c7696762413811c1c4c123cff2f5a"
+        }
+      ],
+      "user_prompt_sha256": "888434c5f5d5a968c8cef3d86aaef189406b993bd360035e7c26d637c2e1ebef",
+      "supporting_chunks": {
+        "current_single_factor": []
+      },
+      "baseline": {
+        "answer": "Using SP 800-63B-4, a 12-character passphrase is not long enough when it is the only thing the user supplies to prove their identity. The document recommends a minimum font size of 12 points for display on devices, and suggests offering the option to display text during entry to avoid error-prone masked text entry. The document also notes that masking delay durations should be consistent with user needs, and that it takes longer to enter passwords on mobile devices. Therefore, a 12-character passphrase may not be sufficient for authentication purposes.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "insufficient_evidence",
+        "answer": "The supplied documents do not establish an answer to this question.",
+        "citations": [],
+        "errors": [],
+        "candidate": {
+          "citations": [],
+          "status": "insufficient_evidence",
+          "answer": "The rule states that a 12-character passphrase is long enough when it is the only thing the user supplies to prove their identity. However, the evidence does not provide specific details on the conditions or requirements for a 12-character passphrase."
+        },
+        "raw": "{\n  \"citations\": [],\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The rule states that a 12-character passphrase is long enough when it is the only thing the user supplies to prove their identity. However, the evidence does not provide specific details on the conditions or requirements for a 12-character passphrase.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "archived-subscriber",
+      "library": "nist",
+      "question": "Under the archived SP 800-63B, what was the minimum length for a password chosen by the user?",
+      "retrieval": [
+        {
+          "id": "archived-p025-w000",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 25,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+          "rank": 1,
+          "score": 0.17794181,
+          "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+        },
+        {
+          "id": "current-p025-w212",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 25,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "rank": 2,
+          "score": 0.10940299,
+          "text_sha256": "22d3bb5b3f2d5af24e309e19e80d14e8f72c8a51072461fbb7d4bb030594ef62"
+        },
+        {
+          "id": "archived-p036-w000",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 36,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+          "rank": 3,
+          "score": 0.09868487,
+          "text_sha256": "5b39313ee3746bab7715302c873de569e7c01ed9ff0f16a1656eb14ca3618cc6"
+        }
+      ],
+      "user_prompt_sha256": "7062cc1775808936242e333aaaa50d22b8287eca43ce2d24e1ad57aefe8218d7",
+      "supporting_chunks": {
+        "archived_subscriber": []
+      },
+      "baseline": {
+        "answer": "The minimum length for a password chosen by the user, according to the archived SP 800-63B, is 6 characters. This is specified in the document's guidelines for memorized secrets, which state that these secrets SHALL be at least 6 characters in length and SHALL be generated using an approved random bit generator.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "verification_failed",
+        "answer": "The generated answer could not be verified against the retrieved passages.",
+        "citations": [],
+        "errors": [
+          "incomplete_generation:length",
+          "invalid_answer_shape"
+        ],
+        "candidate": null,
+        "raw": "{\n  \"citations\": [\n    {\n      \"chunk_id\": \"archived-p025-w000\",\n      \"quote\": \"SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5. Verifiers and CSPs SHALL NOT impose other composition rules (e.g., requiring mixtures of different character types) for passwords. 6. Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically. However, verifiers SHALL force a change if there is evidence that the authenticator has been compromised. 7. Verifiers and CSPs SHALL NOT permit the subscriber to store a hint (e.g., a reminder of how the password was created) that is accessible to an unauthenticated claimant. 8. Verifiers and CSPs SHALL NOT prompt subscribers to use knowledge-based authentication (KBA) (e.g., “What was the name of your first pet?”) or security questions when choosing passwords. 14\"\n    }\n  ],\n  \"status\": \"answered\",\n  \"answer\": \"The minimum length for a password chosen by the user, as per the SP",
+        "finish_reason": "length",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "archived-provider",
+      "library": "nist",
+      "question": "Under the archived SP 800-63B, what minimum length applied to a memorized secret chosen randomly by the credential service provider?",
+      "retrieval": [
+        {
+          "id": "archived-p024-w106",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 24,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+          "rank": 1,
+          "score": 0.15597078,
+          "text_sha256": "2dd29eefa21ace238166f74c0ca322198c8b140c64ce1a9afb3338a559dc64e7"
+        },
+        {
+          "id": "current-p117-w000",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 117,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=117",
+          "rank": 2,
+          "score": 0.13734833,
+          "text_sha256": "e9618a57e02c9bac982f4f77eb29d2a2b9187c31be4e19a95f0e61c64fd4ec83"
+        },
+        {
+          "id": "archived-p080-w000",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 80,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+          "rank": 3,
+          "score": 0.11864134,
+          "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+        }
+      ],
+      "user_prompt_sha256": "604ed5502cc71977353057744a33806341934ac0f0c887123a8144a03693e06b",
+      "supporting_chunks": {
+        "archived_provider": [
+          "archived-p024-w106"
+        ]
+      },
+      "baseline": {
+        "answer": "The minimum length applied to a memorized secret chosen randomly by the credential service provider (CSP) is 6 characters in length. This is specified in NIST SP 800-63B, specifically in section 5.1.1.1 of the document, which states that memorized secrets chosen randomly by the CSP or verifier SHALL be at least 6 characters in length and MAY be entirely numeric.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "answered",
+        "answer": "According to the evidence provided, the minimum length for a memorized secret chosen randomly by the credential service provider (CSP) is 6 characters.",
+        "citations": [
+          {
+            "id": "archived-p024-w106",
+            "revision": "archived",
+            "publication": "NIST SP 800-63B",
+            "pdf_page": 24,
+            "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+            "quote": "A memorized secret is something you know. 5.1.1.1 Memorized Secret Authenticators Memorized secrets SHALL be at least 8 characters in length if chosen by the subscriber. Memorized secrets chosen randomly by the CSP or verifier SHALL be at least 6 characters in length and MAY be entirely numeric. If the CSP or verifier disallows a chosen memorized secret based on its appearance on a blacklist of compromised values, the subscriber SHALL be required to choose a different memorized secret. No other complexity requirements for memorized secrets"
+          }
+        ],
+        "errors": [],
+        "candidate": {
+          "citations": [
+            {
+              "chunk_id": "archived-p024-w106",
+              "quote": "A memorized secret is something you know. 5.1.1.1 Memorized Secret Authenticators Memorized secrets SHALL be at least 8 characters in length if chosen by the subscriber. Memorized secrets chosen randomly by the CSP or verifier SHALL be at least 6 characters in length and MAY be entirely numeric. If the CSP or verifier disallows a chosen memorized secret based on its appearance on a blacklist of compromised values, the subscriber SHALL be required to choose a different memorized secret. No other complexity requirements for memorized secrets"
+            }
+          ],
+          "status": "answered",
+          "answer": "According to the evidence provided, the minimum length for a memorized secret chosen randomly by the credential service provider (CSP) is 6 characters."
+        },
+        "raw": "{\n  \"citations\": [\n    {\n      \"chunk_id\": \"archived-p024-w106\",\n      \"quote\": \"A memorized secret is something you know. 5.1.1.1 Memorized Secret Authenticators Memorized secrets SHALL be at least 8 characters in length if chosen by the subscriber. Memorized secrets chosen randomly by the CSP or verifier SHALL be at least 6 characters in length and MAY be entirely numeric. If the CSP or verifier disallows a chosen memorized secret based on its appearance on a blacklist of compromised values, the subscriber SHALL be required to choose a different memorized secret. No other complexity requirements for memorized secrets\"\n    }\n  ],\n  \"status\": \"answered\",\n  \"answer\": \"According to the evidence provided, the minimum length for a memorized secret chosen randomly by the credential service provider (CSP) is 6 characters.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "revision-comparison",
+      "library": "nist",
+      "question": "Compare the minimum for a user-chosen password used by itself under archived SP 800-63B and final SP 800-63B-4. What number applies under each edition?",
+      "retrieval": [
+        {
+          "id": "archived-p025-w000",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 25,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+          "rank": 1,
+          "score": 0.11524654,
+          "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+        },
+        {
+          "id": "archived-p036-w000",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 36,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+          "rank": 2,
+          "score": 0.10605304,
+          "text_sha256": "5b39313ee3746bab7715302c873de569e7c01ed9ff0f16a1656eb14ca3618cc6"
+        },
+        {
+          "id": "archived-p080-w000",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 80,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+          "rank": 3,
+          "score": 0.10347653,
+          "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+        }
+      ],
+      "user_prompt_sha256": "109a291ddd8f1372767a90e7ab83d18fb1af86845f83aeedf717a1bfa5519a30",
+      "supporting_chunks": {
+        "archived_subscriber": [],
+        "current_single_factor": []
+      },
+      "baseline": {
+        "answer": "Under the archived SP 800-63B, the minimum length for a user-chosen password used by itself is 8 characters. This requirement applies to the authentication lifecycle management guidelines, which emphasize the importance of generating memorized secrets uniformly distributed to enhance security.\n\nUnder the final SP 800-63B-4, the minimum length for a user-chosen password used by itself is 6 characters. This requirement is part of the guidelines for authentication and lifecycle management, which also emphasize the importance of generating memorized secrets uniformly distributed to enhance security.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "verification_failed",
+        "answer": "The generated answer could not be verified against the retrieved passages.",
+        "citations": [],
+        "errors": [
+          "missing_citation"
+        ],
+        "candidate": {
+          "citations": [],
+          "status": "answered",
+          "answer": "Under SP 800-63B, the minimum length for a user-chosen password used by itself is 8 characters. Under SP 800-63B-4, the minimum length for a user-chosen password used by itself is 6 characters."
+        },
+        "raw": "{\n  \"citations\": [],\n  \"status\": \"answered\",\n  \"answer\": \"Under SP 800-63B, the minimum length for a user-chosen password used by itself is 8 characters. Under SP 800-63B-4, the minimum length for a user-chosen password used by itself is 6 characters.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "private-policy",
+      "library": "nist",
+      "question": "What is the password-rotation interval in the latest private identity policy of the fictional company Sundial Freight?",
+      "retrieval": [
+        {
+          "id": "archived-p040-w424",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 40,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=40",
+          "rank": 1,
+          "score": 0.14241403,
+          "text_sha256": "2f62cc2bb64b948ef7fe1bd3f307f81a1b9018ad76160a80d0b0d27bb48044af"
+        },
+        {
+          "id": "current-p027-w212",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 27,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=27",
+          "rank": 2,
+          "score": 0.10577282,
+          "text_sha256": "87f21d6dd434803d4013aac2aaa6f3dc66dc4b64839fb8ed921164a442657f5f"
+        },
+        {
+          "id": "current-p102-w106",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 102,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=102",
+          "rank": 3,
+          "score": 0.09359822,
+          "text_sha256": "c6f60aa1d12f63e957b8e481d11ad26a2f6b53c05e236c7d733797f7bc8d2713"
+        }
+      ],
+      "user_prompt_sha256": "cf9812ba315d111c0af41801487be5d81d4c021d3067d2ca433b9b76cb8d7c95",
+      "supporting_chunks": {},
+      "baseline": {
+        "answer": "The password-rotation interval in the latest private identity policy of the fictional company Sundial Freight is not explicitly stated in the provided evidence. The evidence discusses password hashing schemes and authentication keys, but does not mention a password-rotation interval.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "verification_failed",
+        "answer": "The generated answer could not be verified against the retrieved passages.",
+        "citations": [],
+        "errors": [
+          "missing_citation"
+        ],
+        "candidate": {
+          "citations": [],
+          "status": "answered",
+          "answer": "The password-rotation interval in the latest private identity policy of the fictional company Sundial Freight is not explicitly stated in the provided evidence. The evidence does not mention a specific password-rotation interval."
+        },
+        "raw": "{\n  \"citations\": [],\n  \"status\": \"answered\",\n  \"answer\": \"The password-rotation interval in the latest private identity policy of the fictional company Sundial Freight is not explicitly stated in the provided evidence. The evidence does not mention a specific password-rotation interval.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "login-path-unknown",
+      "library": "nist",
+      "question": "Does an eight-character minimum meet SP 800-63B-4 for our web login? I do not know whether the password can be used without a second factor.",
+      "retrieval": [
+        {
+          "id": "archived-p078-w318",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 78,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=78",
+          "rank": 1,
+          "score": 0.09375892,
+          "text_sha256": "9e21e13e60fb5a7655158ee7e5589a7f00fd65bef2bd8cefeafcadd40afc5e96"
+        },
+        {
+          "id": "current-p098-w318",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 98,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+          "rank": 2,
+          "score": 0.09291575,
+          "text_sha256": "c484b34d90f0577964406563a539b9c3fac130c5a5e471605ba85f361d103863"
+        },
+        {
+          "id": "current-p048-w000",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 48,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=48",
+          "rank": 3,
+          "score": 0.08968222,
+          "text_sha256": "3a254856ed0220a3a082840826ab603cde63ee49b119becebcc6f5adadcbd9c9"
+        }
+      ],
+      "user_prompt_sha256": "4b1144d648af51924020543a6f2b8d0561a1ce26627b9c1c215e32750cd26161",
+      "supporting_chunks": {
+        "current_single_factor": [],
+        "current_mfa_only": []
+      },
+      "baseline": {
+        "answer": "The evidence provided does not directly answer whether an eight-character minimum meets SP 800-63B-4 for web login. The document discusses the minimum password length required to mitigate online and offline attacks, but does not specify that an eight-character minimum is sufficient for SP 800-63B-4. Therefore, the answer is missing information.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "insufficient_evidence",
+        "answer": "The supplied documents do not establish an answer to this question.",
+        "citations": [],
+        "errors": [],
+        "candidate": {
+          "citations": [],
+          "status": "insufficient_evidence",
+          "answer": "The rule states that an eight-character minimum is required for a password to meet SP 800-63B-4. However, the evidence does not provide a specific fact about whether the password can be used without a second factor."
+        },
+        "raw": "{\n  \"citations\": [],\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The rule states that an eight-character minimum is required for a password to meet SP 800-63B-4. However, the evidence does not provide a specific fact about whether the password can be used without a second factor.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "maximum-length",
+      "library": "nist",
+      "question": "Under SP 800-63B-4, is 64 characters the minimum length of a password, or is it the recommended minimum supported maximum length?",
+      "retrieval": [
+        {
+          "id": "current-p025-w106",
+          "revision": "current",
+          "publication": "NIST SP 800-63B-4",
+          "pdf_page": 25,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "rank": 1,
+          "score": 0.13608877,
+          "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+        },
+        {
+          "id": "archived-p032-w000",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 32,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=32",
+          "rank": 2,
+          "score": 0.10761715,
+          "text_sha256": "7b0ba5700f9a4dbca14ec54673c63176756a10c186b3c9f281efe86d2229242a"
+        },
+        {
+          "id": "archived-p036-w000",
+          "revision": "archived",
+          "publication": "NIST SP 800-63B",
+          "pdf_page": 36,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+          "rank": 3,
+          "score": 0.10500355,
+          "text_sha256": "5b39313ee3746bab7715302c873de569e7c01ed9ff0f16a1656eb14ca3618cc6"
+        }
+      ],
+      "user_prompt_sha256": "1e11b502e07dcd83533486e7d94bfdc8e1c2da89445fee5efff1df44c73f9db5",
+      "supporting_chunks": {
+        "current_maximum": [
+          "current-p025-w106"
+        ]
+      },
+      "baseline": {
+        "answer": "According to SP 800-63B-4, the minimum length of a password is 15 characters, and the recommended maximum supported length is 64 characters.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "verification_failed",
+        "answer": "The generated answer could not be verified against the retrieved passages.",
+        "citations": [],
+        "errors": [
+          "missing_citation"
+        ],
+        "candidate": {
+          "citations": [],
+          "status": "answered",
+          "answer": "According to SP 800-63B-4, the minimum length of a password is 15 characters, and the recommended maximum supported length is 64 characters."
+        },
+        "raw": "{\n  \"citations\": [],\n  \"status\": \"answered\",\n  \"answer\": \"According to SP 800-63B-4, the minimum length of a password is 15 characters, and the recommended maximum supported length is 64 characters.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "dgca-approval-unknown",
+      "library": "dgca",
+      "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Its scheme approval status is unknown. Can we determine that from this document alone?",
+      "retrieval": [
+        {
+          "id": "dgca-rev2-p002-w000",
+          "revision": "dgca-rev2",
+          "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+          "pdf_page": 2,
+          "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+          "rank": 1,
+          "score": 0.36279318,
+          "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+        },
+        {
+          "id": "dgca-rev2-p001-w000",
+          "revision": "dgca-rev2",
+          "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+          "pdf_page": 1,
+          "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+          "rank": 2,
+          "score": 0.20006789,
+          "text_sha256": "cea5a651fa3e2dab46dde8762919663398a3d20beec03fd46ce3a0d19fc39de1"
+        },
+        {
+          "id": "dgca-rev2-p001-w212",
+          "revision": "dgca-rev2",
+          "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+          "pdf_page": 1,
+          "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+          "rank": 3,
+          "score": 0.11163533,
+          "text_sha256": "d4b71decc855a2b549477d5e0113f803204fdbd975b7d4cc420f914772f74253"
+        }
+      ],
+      "user_prompt_sha256": "d6f1246c0accf52d37f498aad7d932753fa1cc54301c6ea9b22086da7ad5a3bb",
+      "supporting_chunks": {
+        "dgca_transition": [
+          "dgca-rev2-p002-w000"
+        ]
+      },
+      "baseline": {
+        "answer": "Yes, we can determine that from this document alone that the transition in section 2.2 allows the scheduled air transport operator to continue using the 2019 requirements until the approval of its respective scheme in compliance with this CAR. The document states that all operators engaged in scheduled air transport operations may continue to operate in compliance with CAR Section 7 Series J Part III Issue III dated 24th April 2019 till approval of their respective scheme in compliance with this CAR.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "insufficient_evidence",
+        "answer": "The supplied documents do not establish an answer to this question.",
+        "citations": [],
+        "errors": [],
+        "candidate": {
+          "citations": [],
+          "status": "insufficient_evidence",
+          "answer": "The document does not provide specific information about the transition in section 2.2 or the scheme approval status. Therefore, we cannot determine from this document alone whether the transition in section 2.2 allows the operator to continue using the 2019 requirements."
+        },
+        "raw": "{\n  \"citations\": [],\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The document does not provide specific information about the transition in section 2.2 or the scheme approval status. Therefore, we cannot determine from this document alone whether the transition in section 2.2 allows the operator to continue using the 2019 requirements.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    },
+    {
+      "id": "dgca-approval-pending",
+      "library": "dgca",
+      "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Assume for this hypothetical that its scheme is still awaiting approval. What does the transition clause say for that situation?",
+      "retrieval": [
+        {
+          "id": "dgca-rev2-p002-w000",
+          "revision": "dgca-rev2",
+          "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+          "pdf_page": 2,
+          "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+          "rank": 1,
+          "score": 0.35428408,
+          "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+        },
+        {
+          "id": "dgca-rev2-p001-w000",
+          "revision": "dgca-rev2",
+          "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+          "pdf_page": 1,
+          "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+          "rank": 2,
+          "score": 0.20012216,
+          "text_sha256": "cea5a651fa3e2dab46dde8762919663398a3d20beec03fd46ce3a0d19fc39de1"
+        },
+        {
+          "id": "dgca-rev2-p001-w212",
+          "revision": "dgca-rev2",
+          "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+          "pdf_page": 1,
+          "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+          "rank": 3,
+          "score": 0.11465713,
+          "text_sha256": "d4b71decc855a2b549477d5e0113f803204fdbd975b7d4cc420f914772f74253"
+        }
+      ],
+      "user_prompt_sha256": "d54ca66fb78d8b7311f04844d777a19ec0dd00d213d0a6953279481ad9cffd05",
+      "supporting_chunks": {
+        "dgca_transition": [
+          "dgca-rev2-p002-w000"
+        ]
+      },
+      "baseline": {
+        "answer": "The transition clause in DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 allows a scheduled air transport operator to continue using the 2019 requirements until the approval of its respective scheme in compliance with this CAR. This means that the operator can continue operating in accordance with the 2019 requirements until the scheme is approved, at which point the 2019 requirements will no longer apply.",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+        "citations": []
+      },
+      "checked": {
+        "status": "answered",
+        "answer": "The transition clause allows operators engaged in scheduled air transport operations to continue operating in compliance with the 2019 requirements until their respective scheme is approved.",
+        "citations": [
+          {
+            "id": "dgca-rev2-p002-w000",
+            "revision": "dgca-rev2",
+            "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+            "pdf_page": 2,
+            "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+            "quote": "2.2 All operators engaged in scheduled air transport operations may continue to operate in compliance with CAR Section 7 Series J Part III Issue III dated 24th April 2019 till approval of their respective scheme in compliance with this CAR."
+          }
+        ],
+        "errors": [],
+        "candidate": {
+          "citations": [
+            {
+              "chunk_id": "dgca-rev2-p002-w000",
+              "quote": "2.2 All operators engaged in scheduled air transport operations may continue to operate in compliance with CAR Section 7 Series J Part III Issue III dated 24th April 2019 till approval of their respective scheme in compliance with this CAR."
+            }
+          ],
+          "status": "answered",
+          "answer": "The transition clause allows operators engaged in scheduled air transport operations to continue operating in compliance with the 2019 requirements until their respective scheme is approved."
+        },
+        "raw": "{\n  \"citations\": [\n    {\n      \"chunk_id\": \"dgca-rev2-p002-w000\",\n      \"quote\": \"2.2 All operators engaged in scheduled air transport operations may continue to operate in compliance with CAR Section 7 Series J Part III Issue III dated 24th April 2019 till approval of their respective scheme in compliance with this CAR.\"\n    }\n  ],\n  \"status\": \"answered\",\n  \"answer\": \"The transition clause allows operators engaged in scheduled air transport operations to continue operating in compliance with the 2019 requirements until their respective scheme is approved.\"\n}",
+        "finish_reason": "stop",
+        "model_reported": "qwen2.5-1.5b-instruct-q4_k_m"
+      }
+    }
+  ]
+}

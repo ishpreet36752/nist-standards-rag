@@ -39,6 +39,22 @@ python experiment.py --mode revision --prompt quote-first
 
 `--retrieve-only` saves the same ranked evidence and prompts without calling a model. Results go to `runs/`. Set `--output` to a different file to preserve a prior run. Page numbers in the logs are one-based PDF page positions, which can differ from printed page numbers.
 
+## Twelve case evaluation
+
+The [case fixtures](eval/cases.json) include the original questions, version and login-path comparisons, an out-of-corpus private policy, and two historical DGCA approval scenarios. The evaluator searches the same NIST index for the ten NIST cases and an isolated, pinned DGCA revision for the two aviation cases. Each baseline and checked pair receives the same three ranked chunks. The reference labels and evidence spans are used for scoring and stay outside the model prompt.
+
+Start the same local llama.cpp server described above, then run:
+
+```text
+python eval_suite.py --fetch-dgca
+python -m unittest discover -s tests -v
+python eval_suite.py --output .runtime/local-eval-results.json
+```
+
+`--fetch-dgca` downloads the official PDF and checks its SHA-256. You can also save the [official snapshot](https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView) to `data/dgca-fdtl-issue-iii-rev-2.pdf` and let the evaluator check it. The two DGCA questions are historical reading exercises about the named revision. Run with `--retrieve-only` and a separate output path to inspect evidence coverage without the model. Results retain the ranked chunk IDs, source pages, hashes, and both model outputs.
+
+The checked path validates that quotes match the cited chunks after whitespace normalization, and that cited NIST editions match the editions explicitly requested. Its verifier checks citation provenance. The [results analysis](eval/RESULTS.md) separately grades whether the cited evidence supports the answer and whether the answer applies the right condition.
+
 ## Sources
 
 - Archived NIST SP 800-63B, §5.1.1.1 and §5.1.1.2, PDF page 24. [Publication record](https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final) · [Source page](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24)

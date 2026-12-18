@@ -112,9 +112,9 @@ class Chunk:
         }
 
 
-def load_corpus():
+def load_corpus(publications=PUBLICATIONS):
     chunks, pages, manifest = [], {}, []
-    for publication in PUBLICATIONS:
+    for publication in publications:
         path = ROOT / "data" / publication.filename
         count_before = len(chunks)
         with pymupdf.open(path) as document:
@@ -135,6 +135,22 @@ def load_corpus():
     return chunks, pages, manifest
 
 
+def build_index(chunks):
+    vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
+    matrix = vectorizer.fit_transform(chunk.text for chunk in chunks)
+    return vectorizer, matrix
+
+
+def rank_chunks(question, chunks, index):
+    vectorizer, matrix = index
+    scores = (matrix @ vectorizer.transform([question]).T).toarray().ravel()
+    order = sorted(range(len(chunks)), key=lambda i: (-scores[i], chunks[i].id))
+    return [
+        {**chunks[i].record(), "rank": rank, "score": round(float(scores[i]), 8)}
+        for rank, i in enumerate(order, start=1)
+    ]
+
+
 def model_input(question, evidence, system_prompt):
     passages = "\n\n".join(
         f"[{c['id']}] {c['publication']} | {c['status']} | PDF page {c['pdf_page']}\n{c['text']}"
@@ -146,11 +162,13 @@ def model_input(question, evidence, system_prompt):
     ]
 
 
-def run_model(endpoint, model, messages):
+def run_model(endpoint, model, messages, *, max_tokens=160, response_format=None):
     payload = {
         "model": model, "messages": messages, "temperature": 0,
-        "seed": 42, "max_tokens": 160, "stream": False,
+        "seed": 42, "max_tokens": max_tokens, "stream": False,
     }
+    if response_format is not None:
+        payload["response_format"] = response_format
     request = Request(endpoint, json.dumps(payload).encode(), {"Content-Type": "application/json"})
     with urlopen(request, timeout=180) as response:
         result = json.load(response)
@@ -176,20 +194,14 @@ def main():
         parser.error("--top-k must be at least 1")
 
     chunks, pages, manifest = load_corpus()
-    vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
-    matrix = vectorizer.fit_transform(chunk.text for chunk in chunks)
+    index = build_index(chunks)
     runs = []
     for name in args.case or DEFAULT_CASES:
         case = CASES[name]
         page_text = pages[case.revision, case.pdf_page]
         start = page_text.index(case.start)
         rule = page_text[start:page_text.index(case.end, start)].strip()
-        scores = (matrix @ vectorizer.transform([case.question]).T).toarray().ravel()
-        order = sorted(range(len(chunks)), key=lambda index: (-scores[index], chunks[index].id))
-        candidates = [
-            {**chunks[index].record(), "rank": rank, "score": round(float(scores[index]), 8)}
-            for rank, index in enumerate(order, start=1)
-        ]
+        candidates = rank_chunks(case.question, chunks, index)
         source_page_ranks = [
             hit["rank"] for hit in candidates
             if hit["revision"] == case.revision and hit["pdf_page"] == case.pdf_page
