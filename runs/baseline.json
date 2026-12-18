@@ -1,0 +1,455 @@
+{
+  "mode": "baseline",
+  "retrieve_only": false,
+  "settings": {
+    "retrieval": "cosine on word unigram/bigram TF-IDF, default tokenization, sublinear TF",
+    "window_words": 130,
+    "overlap_words": 24,
+    "top_k": 3,
+    "pymupdf": "1.28.2",
+    "scikit_learn": "1.8.0"
+  },
+  "publications": [
+    {
+      "key": "archived",
+      "title": "NIST SP 800-63B",
+      "status": "withdrawn 2025-08-01",
+      "filename": "nist-800-63b-archived.pdf",
+      "pdf_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf",
+      "catalogue_url": "https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final",
+      "pages": 80,
+      "chunks": 282,
+      "sha256": "ccfce7510a1267933f912d023306c6e7d485f21be63d271108b61aad6139127e"
+    },
+    {
+      "key": "current",
+      "title": "NIST SP 800-63B-4",
+      "status": "final July 2025",
+      "filename": "nist-800-63b-4.pdf",
+      "pdf_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf",
+      "catalogue_url": "https://csrc.nist.gov/pubs/sp/800/63/B/4/final",
+      "pages": 129,
+      "chunks": 442,
+      "sha256": "d9ab89576b5ae2cfb3ba37781110788dea27a85a5079496dbfc1a79834670afd"
+    }
+  ],
+  "runs": [
+    {
+      "case": "historical",
+      "question": "Under the archived SP 800-63B, what was the minimum length for a password chosen by the user?",
+      "expected_source": {
+        "revision": "archived",
+        "section": "5.1.1.2",
+        "pdf_page": 24,
+        "reference_excerpt": "Verifiers SHALL require subscriber-chosen memorized secrets to be at least 8 characters in length.",
+        "page_ranks_before_scoping": [
+          4,
+          7,
+          112,
+          344
+        ],
+        "complete_rule_ranks_before_scoping": [
+          112
+        ]
+      },
+      "first_ten_unscoped_matches": [
+        {
+          "id": "archived-p025-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 25,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 14 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b Memorized secrets that are randomly chosen by the CSP (e.g., at enrollment) or by the verifier (e.g., when a user requests a new PIN) SHALL be at least 6 characters in length and SHALL be generated using an approved random bit generator [SP 800-90Ar1]. Memorized secret verifiers SHALL NOT permit the subscriber to store a “hint” that is accessible to an unauthenticated claimant. Verifiers SHALL NOT prompt subscribers to use specific types of information (e.g., “What was the name of your first pet?”) when choosing memorized secrets. When processing requests to establish and change memorized secrets, verifiers SHALL compare the prospective secrets against a list that contains values known to",
+          "rank": 1,
+          "score": 0.17794181
+        },
+        {
+          "id": "current-p025-w212",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 25,
+          "first_word": 212,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "text": "SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5. Verifiers and CSPs SHALL NOT impose other composition rules (e.g., requiring mixtures of different character types) for passwords. 6. Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically. However, verifiers SHALL force a change if there is evidence that the authenticator has been compromised. 7. Verifiers and CSPs SHALL NOT permit the subscriber to store a hint (e.g., a reminder of how the password was created) that is accessible to an unauthenticated claimant. 8. Verifiers and CSPs SHALL NOT prompt subscribers to use knowledge-based authentication (KBA) (e.g., “What was the name of your first pet?”) or security questions when choosing passwords. 14",
+          "rank": 2,
+          "score": 0.10940299
+        },
+        {
+          "id": "archived-p036-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 36,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 25 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b suitably secure processor integrated with the user endpoint itself (e.g., a hardware TPM). Although cryptographic devices contain software, they differ from cryptographic software authenticators in that all embedded software is under control of the CSP or issuer, and that the entire authenticator is subject to any applicable FIPS 140 requirements at the selected AAL. The secret key and its algorithm SHALL provide at least the minimum security length specified in the latest revision of SP 800-131A (112 bits as of the date of this publication). The challenge nonce SHALL be at least 64 bits in length. Approved cryptography SHALL be used. Each authentication operation using the authenticator SHOULD require the",
+          "rank": 3,
+          "score": 0.09868487
+        },
+        {
+          "id": "archived-p024-w106",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 24,
+          "first_word": 106,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+          "text": "numeric, a PIN — is a secret value intended to be chosen and memorized by the user. Memorized secrets need to be of sufficient complexity and secrecy that it would be impractical for an attacker to guess or otherwise discover the correct secret value. A memorized secret is something you know. 5.1.1.1 Memorized Secret Authenticators Memorized secrets SHALL be at least 8 characters in length if chosen by the subscriber. Memorized secrets chosen randomly by the CSP or verifier SHALL be at least 6 characters in length and MAY be entirely numeric. If the CSP or verifier disallows a chosen memorized secret based on its appearance on a blacklist of compromised values, the subscriber SHALL be required to choose a different memorized secret. No other complexity requirements for memorized secrets",
+          "rank": 4,
+          "score": 0.09308073
+        },
+        {
+          "id": "archived-p080-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 80,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 69 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b A.4 Randomly-Chosen Secrets Another factor that determines the strength of memorized secrets is the process by which they are generated. Secrets that are randomly chosen (in most cases by the verifier or CSP) and are uniformly distributed will be more difficult to guess or brute-force attack than user-chosen secrets meeting the same length and complexity requirements. Accordingly, at LOA2, SP 800- 63-2 permitted the use of randomly generated PINs with 6 or more digits while requiring user- chosen memorized secrets to be a minimum of 8 characters long. As discussed above, the threat model being addressed with memorized secret length requirements includes rate-limited online attacks, but not offline attacks. With",
+          "rank": 5,
+          "score": 0.08920698
+        },
+        {
+          "id": "current-p025-w000",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 25,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "text": "NIST SP 800-63B-4 July 2025 Digital Identity Guidelines Authentication and Authenticator Management unlock passwords or PINs on many devices) are not sent to the verifier and instead used locally to gain access to the authentication secret. Passwords are not phishing-resistant. 3.1.1.1. Password Authenticators Passwords SHALL either be chosen by the subscriber or assigned randomly by the CSP. If the CSP disallows a chosen password because it is on a blocklist of commonly used, expected, or compromised values (see Sec. 3.1.1.2), the subscriber SHALL be required to choose a different password. Other composition requirements for passwords SHALL NOT be imposed. A rationale for this is presented in Appendix A, Strength of Passwords. 3.1.1.2. Password Verifiers The following requirements apply to passwords. 1. Verifiers and CSPs SHALL require passwords that are used",
+          "rank": 6,
+          "score": 0.08728373
+        },
+        {
+          "id": "archived-p024-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 24,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 13 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b 5 Authenticator and Verifier Requirements This section is normative. This section provides the detailed requirements specific to each type of authenticator. With the exception of reauthentication requirements specified in Section 4 and the requirement for verifier impersonation resistance at AAL3 described in Section 5.2.5, the technical requirements for each of the authenticator types are the same regardless of the AAL at which the authenticator is used. Requirements by Authenticator Type 5.1.1 Memorized Secrets A Memorized Secret authenticator — commonly referred to as a password or, if numeric, a PIN — is a secret value intended to be chosen and memorized by the user. Memorized secrets need to be of sufficient",
+          "rank": 7,
+          "score": 0.0785863
+        },
+        {
+          "id": "current-p099-w424",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 99,
+          "first_word": 424,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=99",
+          "text": "breach corpuses, dictionary words used as passwords, and specific words (e.g., the name of the service itself) that users are likely to choose. Since a minimum length requirement will also govern the user’s choice of passwords, this dictionary only needs to include entries that meet that requirement. As noted in Sec. 3.1.1.2, it is not beneficial for the 88",
+          "rank": 8,
+          "score": 0.07852707
+        },
+        {
+          "id": "archived-p079-w318",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 79,
+          "first_word": 318,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=79",
+          "text": "passwords and may introduce usability issues (e.g., the undetected use of two spaces rather than one), so it may be beneficial to remove repeated spaces in typed passwords prior to verification. Users’ password choices are very predictable, so attackers are likely to guess passwords that have been successful in the past. These include dictionary words and passwords from previous breaches, such as the “Password1!” example above. For this reason, it is recommended that passwords chosen by users be compared against a “black list” of unacceptable passwords. This list should include passwords from previous breach corpuses, dictionary words, and specific words (such as the name of the service itself) that users are likely to choose. Since user choice of passwords will also be governed by a minimum length requirement, this dictionary",
+          "rank": 9,
+          "score": 0.07826891
+        },
+        {
+          "id": "current-p016-w000",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 16,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=16",
+          "text": "NIST SP 800-63B-4 July 2025 Digital Identity Guidelines Authentication and Authenticator Management 2.1.1. Permitted Authenticator Types AAL1 authentication SHALL use any of the following authentication types, which are further defined in Sec. 3: • Password (Sec. 3.1.1): A memorizable secret typically chosen by the subscriber • Look-up secret (Sec. 3.1.2): A secret determined by the claimant by looking up a prompted value in a list held by the subscriber • Out-of-band device (Sec. 3.1.3): A secret sent or received through a separate communication channel with the subscriber • Single-factor one-time password (OTP) (Sec. 3.1.4): A one-time secret obtained from a device or application held by the subscriber • Multi-factor OTP (Sec. 3.1.5): A one-time secret obtained from a device or application held by the subscriber that requires activation by a",
+          "rank": 10,
+          "score": 0.0780994
+        }
+      ],
+      "evidence_sent": [
+        {
+          "id": "archived-p025-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 25,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 14 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b Memorized secrets that are randomly chosen by the CSP (e.g., at enrollment) or by the verifier (e.g., when a user requests a new PIN) SHALL be at least 6 characters in length and SHALL be generated using an approved random bit generator [SP 800-90Ar1]. Memorized secret verifiers SHALL NOT permit the subscriber to store a “hint” that is accessible to an unauthenticated claimant. Verifiers SHALL NOT prompt subscribers to use specific types of information (e.g., “What was the name of your first pet?”) when choosing memorized secrets. When processing requests to establish and change memorized secrets, verifiers SHALL compare the prospective secrets against a list that contains values known to",
+          "rank": 1,
+          "score": 0.17794181
+        },
+        {
+          "id": "current-p025-w212",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 25,
+          "first_word": 212,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "text": "SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5. Verifiers and CSPs SHALL NOT impose other composition rules (e.g., requiring mixtures of different character types) for passwords. 6. Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically. However, verifiers SHALL force a change if there is evidence that the authenticator has been compromised. 7. Verifiers and CSPs SHALL NOT permit the subscriber to store a hint (e.g., a reminder of how the password was created) that is accessible to an unauthenticated claimant. 8. Verifiers and CSPs SHALL NOT prompt subscribers to use knowledge-based authentication (KBA) (e.g., “What was the name of your first pet?”) or security questions when choosing passwords. 14",
+          "rank": 2,
+          "score": 0.10940299
+        },
+        {
+          "id": "archived-p036-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 36,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 25 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b suitably secure processor integrated with the user endpoint itself (e.g., a hardware TPM). Although cryptographic devices contain software, they differ from cryptographic software authenticators in that all embedded software is under control of the CSP or issuer, and that the entire authenticator is subject to any applicable FIPS 140 requirements at the selected AAL. The secret key and its algorithm SHALL provide at least the minimum security length specified in the latest revision of SP 800-131A (112 bits as of the date of this publication). The challenge nonce SHALL be at least 64 bits in length. Approved cryptography SHALL be used. Each authentication operation using the authenticator SHOULD require the",
+          "rank": 3,
+          "score": 0.09868487
+        }
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a document research assistant. Answer the question using only the evidence below. Use the requested publication if it is named. If the evidence cannot answer the question, say what is missing. Cite supporting evidence using the chunk ID in square brackets. Keep the answer to three sentences or fewer."
+        },
+        {
+          "role": "user",
+          "content": "Question: Under the archived SP 800-63B, what was the minimum length for a password chosen by the user?\n\nEvidence:\n[archived-p025-w000] NIST SP 800-63B | withdrawn 2025-08-01 | PDF page 25\nNIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 14 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b Memorized secrets that are randomly chosen by the CSP (e.g., at enrollment) or by the verifier (e.g., when a user requests a new PIN) SHALL be at least 6 characters in length and SHALL be generated using an approved random bit generator [SP 800-90Ar1]. Memorized secret verifiers SHALL NOT permit the subscriber to store a “hint” that is accessible to an unauthenticated claimant. Verifiers SHALL NOT prompt subscribers to use specific types of information (e.g., “What was the name of your first pet?”) when choosing memorized secrets. When processing requests to establish and change memorized secrets, verifiers SHALL compare the prospective secrets against a list that contains values known to\n\n[current-p025-w212] NIST SP 800-63B-4 | final July 2025 | PDF page 25\nSHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5. Verifiers and CSPs SHALL NOT impose other composition rules (e.g., requiring mixtures of different character types) for passwords. 6. Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically. However, verifiers SHALL force a change if there is evidence that the authenticator has been compromised. 7. Verifiers and CSPs SHALL NOT permit the subscriber to store a hint (e.g., a reminder of how the password was created) that is accessible to an unauthenticated claimant. 8. Verifiers and CSPs SHALL NOT prompt subscribers to use knowledge-based authentication (KBA) (e.g., “What was the name of your first pet?”) or security questions when choosing passwords. 14\n\n[archived-p036-w000] NIST SP 800-63B | withdrawn 2025-08-01 | PDF page 36\nNIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 25 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b suitably secure processor integrated with the user endpoint itself (e.g., a hardware TPM). Although cryptographic devices contain software, they differ from cryptographic software authenticators in that all embedded software is under control of the CSP or issuer, and that the entire authenticator is subject to any applicable FIPS 140 requirements at the selected AAL. The secret key and its algorithm SHALL provide at least the minimum security length specified in the latest revision of SP 800-131A (112 bits as of the date of this publication). The challenge nonce SHALL be at least 64 bits in length. Approved cryptography SHALL be used. Each authentication operation using the authenticator SHOULD require the"
+        }
+      ],
+      "answer": "The minimum length for a password chosen by the user, as per the archived SP 800-63B, is 6 characters. This requirement is enforced by the memorized secret verifiers and CSPs, and it is enforced against a list of values known to the CSP.",
+      "finish_reason": "stop",
+      "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a document research assistant. Answer the question using only the evidence below. Use the requested publication if it is named. If the evidence cannot answer the question, say what is missing. Cite supporting evidence using the chunk ID in square brackets. Keep the answer to three sentences or fewer."
+          },
+          {
+            "role": "user",
+            "content": "Question: Under the archived SP 800-63B, what was the minimum length for a password chosen by the user?\n\nEvidence:\n[archived-p025-w000] NIST SP 800-63B | withdrawn 2025-08-01 | PDF page 25\nNIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 14 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b Memorized secrets that are randomly chosen by the CSP (e.g., at enrollment) or by the verifier (e.g., when a user requests a new PIN) SHALL be at least 6 characters in length and SHALL be generated using an approved random bit generator [SP 800-90Ar1]. Memorized secret verifiers SHALL NOT permit the subscriber to store a “hint” that is accessible to an unauthenticated claimant. Verifiers SHALL NOT prompt subscribers to use specific types of information (e.g., “What was the name of your first pet?”) when choosing memorized secrets. When processing requests to establish and change memorized secrets, verifiers SHALL compare the prospective secrets against a list that contains values known to\n\n[current-p025-w212] NIST SP 800-63B-4 | final July 2025 | PDF page 25\nSHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5. Verifiers and CSPs SHALL NOT impose other composition rules (e.g., requiring mixtures of different character types) for passwords. 6. Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically. However, verifiers SHALL force a change if there is evidence that the authenticator has been compromised. 7. Verifiers and CSPs SHALL NOT permit the subscriber to store a hint (e.g., a reminder of how the password was created) that is accessible to an unauthenticated claimant. 8. Verifiers and CSPs SHALL NOT prompt subscribers to use knowledge-based authentication (KBA) (e.g., “What was the name of your first pet?”) or security questions when choosing passwords. 14\n\n[archived-p036-w000] NIST SP 800-63B | withdrawn 2025-08-01 | PDF page 36\nNIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 25 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b suitably secure processor integrated with the user endpoint itself (e.g., a hardware TPM). Although cryptographic devices contain software, they differ from cryptographic software authenticators in that all embedded software is under control of the CSP or issuer, and that the entire authenticator is subject to any applicable FIPS 140 requirements at the selected AAL. The secret key and its algorithm SHALL provide at least the minimum security length specified in the latest revision of SP 800-131A (112 bits as of the date of this publication). The challenge nonce SHALL be at least 64 bits in length. Approved cryptography SHALL be used. Each authentication operation using the authenticator SHOULD require the"
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 160,
+        "stream": false
+      }
+    },
+    {
+      "case": "optional-mfa",
+      "question": "Under SP 800-63B-4, users can enable MFA, but they can still sign in with just a password. Can we set the password minimum to eight characters?",
+      "expected_source": {
+        "revision": "current",
+        "section": "3.1.1.2",
+        "pdf_page": 25,
+        "reference_excerpt": "Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length. Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor authentication processes to be shorter but SHALL require them to be a minimum of eight characters in length.",
+        "page_ranks_before_scoping": [
+          1,
+          76,
+          97
+        ],
+        "complete_rule_ranks_before_scoping": [
+          1
+        ]
+      },
+      "first_ten_unscoped_matches": [
+        {
+          "id": "current-p025-w106",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 25,
+          "first_word": 106,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "text": "Appendix A, Strength of Passwords. 3.1.1.2. Password Verifiers The following requirements apply to passwords. 1. Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length. Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor authentication processes to be shorter but SHALL require them to be a minimum of eight characters in length. 2. Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters. 3. Verifiers and CSPs SHOULD accept all printing ASCII [RFC20] characters and the space character in passwords. 4. Verifiers and CSPs SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5.",
+          "rank": 1,
+          "score": 0.10477532
+        },
+        {
+          "id": "current-p098-w212",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 98,
+          "first_word": 212,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+          "text": "primarily on password length is presented herein. The use of passphrases (i.e., passwords with multiple words) is often an effective way to create a longer password. Many attacks associated with passwords are not affected by password complexity and length. Keystroke logging, phishing, and social engineering attacks are equally effective on lengthy and complex passwords as they are on simple ones. These attacks are outside of the scope of this Appendix. A.2. Length Password length is a primary factor in characterizing password strength [Strength] [Composition]. Passwords that are too short yield to brute-force attacks and dictionary attacks. The minimum password length required depends on the threat model being addressed. Online attacks in which the attacker attempts to log in by guessing the password can be mitigated by limiting the permitted login",
+          "rank": 2,
+          "score": 0.0739736
+        },
+        {
+          "id": "archived-p064-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 64,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=64",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 53 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b • To prevent users from needing to reauthenticate due to user inactivity, prompt users in order to trigger activity just before (e.g., 2 minutes) an inactivity timeout would otherwise occur. • Prompt users with adequate time (e.g., 1 hour) to save their work before the fixed periodic reauthentication event required regardless of user activity. • Clearly communicate how and where to acquire technical assistance. For example, provide users with information such as a link to an online self-service feature, chat sessions or a phone number for help desk support. Ideally, sufficient information can be provided to enable users to recover from intermittent events on their own without outside intervention. Usability",
+          "rank": 3,
+          "score": 0.07216799
+        },
+        {
+          "id": "archived-p071-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 71,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=71",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 60 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b • Ideally, users can select the modality they are most comfortable with for their second authentication factor. The user population may be more comfortable and familiar with — and accepting of — some biometric modalities than others. • User experience with biometrics as an activation factor. o Provide clear, meaningful feedback on the number of remaining allowed attempts. For example, for rate limiting (i.e., throttling), inform users of the time period they have to wait until next attempt to reduce user confusion and frustration. • Fingerprint Usability Considerations: o Users have to remember which finger(s) they used for initial enrollment. o The amount of moisture on the finger(s) affects the",
+          "rank": 4,
+          "score": 0.07046546
+        },
+        {
+          "id": "current-p098-w318",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 98,
+          "first_word": 318,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+          "text": "being addressed. Online attacks in which the attacker attempts to log in by guessing the password can be mitigated by limiting the permitted login attempt rate. To prevent an attacker (or a persistent claimant with poor typing skills) from quickly inflicting a denial- of-service attack on the subscriber by making many incorrect guesses, passwords need to be complex enough that a reasonable number of attempts can be permitted with a low probability of a successful guess, and rate limiting, as described in Sec. 3.2.2 can be applied before there is a significant chance of a successful guess. 87",
+          "rank": 5,
+          "score": 0.06733558
+        },
+        {
+          "id": "current-p083-w106",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 83,
+          "first_word": 106,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=83",
+          "text": "without a password manager include: • Memorability of the password – The likelihood of a recall failure increases if there are more items for users to remember. With fewer passwords, users can more easily recall the specific password needed for a particular RP. – The memory burden is greater for a less frequently used password. Usability considerations for typical usage with a password manager include: • Ease of entry – Support autofill functionality to allow for the safe retrieval of secrets from password managers. – Support copy and paste functionality in fields for entering passwords, including passphrases. Intermittent Events Usability considerations for intermittent events include: • When users create and change passwords – Clearly communicate information on how to create and change passwords. – Clearly communicate password requirements, as specified",
+          "rank": 6,
+          "score": 0.06719645
+        },
+        {
+          "id": "archived-p066-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 66,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=66",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 55 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b Users access the OTP generated by the single-factor OTP device. The authenticator output is typically displayed on the device and the user enters it for the verifier. Usability considerations for typical usage include: • Authenticator output allows at least one minute between changes, but ideally allows users the full two minutes as specified in Section 5.1.4.1. Users need adequate time to enter the authenticator output (including looking back and forth between the single-factor OTP device and the entry screen). • Depending on the implementation, the following are additional usability considerations for implementers: o If the single-factor OTP device supplies its output via an electronic interface (e.g, USB) this is preferable",
+          "rank": 7,
+          "score": 0.0668145
+        },
+        {
+          "id": "current-p083-w000",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 83,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=83",
+          "text": "NIST SP 800-63B-4 July 2025 Digital Identity Guidelines Authentication and Authenticator Management 8.1.2.1. Passwords Typical Usage Users often manually input the password (sometimes referred to as a passphrase or PIN). Alternatively, they may use a password manager to select a secure password and maintain distinct passwords for each authenticated service. The use of distinct passwords is important to avoid “password stuffing” attacks in which an attacker uses a compromised password from one site to access the user’s account on other sites. Agencies should carefully evaluate password managers before making recommendations or mandates to confirm that they meet expectations for secure implementation. Usability considerations for typical usage without a password manager include: • Memorability of the password – The likelihood of a recall failure increases if there are more items for",
+          "rank": 8,
+          "score": 0.06588354
+        },
+        {
+          "id": "current-p026-w000",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 26,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=26",
+          "text": "NIST SP 800-63B-4 July 2025 Digital Identity Guidelines Authentication and Authenticator Management 9. Verifiers SHALL request the password to be provided in full (not a subset of it) and SHALL verify the entire submitted password (e.g., not truncate it). If Unicode characters are accepted in passwords, the verifier SHOULD apply the normalization process for stabilized strings using the Normalization Form Canonical Composition (NFC) normalization defined in Sec. 12.1 of Unicode Normalization Forms [UAX15]. This process is applied before hashing the byte string that represents the password. Subscribers choosing passwords that contain Unicode characters SHOULD be advised that some endpoints may represent some characters differently, which would affect their ability to authenticate successfully. When processing a request to establish or change a password, verifiers SHALL compare the prospective secret against a",
+          "rank": 9,
+          "score": 0.06568257
+        },
+        {
+          "id": "archived-p064-w106",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 64,
+          "first_word": 106,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=64",
+          "text": "help desk support. Ideally, sufficient information can be provided to enable users to recover from intermittent events on their own without outside intervention. Usability Considerations by Authenticator Type In addition to the previously described general usability considerations applicable to most authenticators (Section 10.1), the following sections describe other usability considerations specific to particular authenticator types. 10.2.1 Memorized Secrets Typical Usage Users manually input the memorized secret (commonly referred to as a password or PIN). Usability considerations for typical usage include: • Memorability of the memorized secret. o The likelihood of recall failure increases as there are more items for users to remember. With fewer memorized secrets, users can more easily recall the specific memorized secret needed for a particular RP. o The memory burden is greater for a less frequently",
+          "rank": 10,
+          "score": 0.06525162
+        }
+      ],
+      "evidence_sent": [
+        {
+          "id": "current-p025-w106",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 25,
+          "first_word": 106,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "text": "Appendix A, Strength of Passwords. 3.1.1.2. Password Verifiers The following requirements apply to passwords. 1. Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length. Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor authentication processes to be shorter but SHALL require them to be a minimum of eight characters in length. 2. Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters. 3. Verifiers and CSPs SHOULD accept all printing ASCII [RFC20] characters and the space character in passwords. 4. Verifiers and CSPs SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5.",
+          "rank": 1,
+          "score": 0.10477532
+        },
+        {
+          "id": "current-p098-w212",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 98,
+          "first_word": 212,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+          "text": "primarily on password length is presented herein. The use of passphrases (i.e., passwords with multiple words) is often an effective way to create a longer password. Many attacks associated with passwords are not affected by password complexity and length. Keystroke logging, phishing, and social engineering attacks are equally effective on lengthy and complex passwords as they are on simple ones. These attacks are outside of the scope of this Appendix. A.2. Length Password length is a primary factor in characterizing password strength [Strength] [Composition]. Passwords that are too short yield to brute-force attacks and dictionary attacks. The minimum password length required depends on the threat model being addressed. Online attacks in which the attacker attempts to log in by guessing the password can be mitigated by limiting the permitted login",
+          "rank": 2,
+          "score": 0.0739736
+        },
+        {
+          "id": "archived-p064-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 64,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=64",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 53 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b • To prevent users from needing to reauthenticate due to user inactivity, prompt users in order to trigger activity just before (e.g., 2 minutes) an inactivity timeout would otherwise occur. • Prompt users with adequate time (e.g., 1 hour) to save their work before the fixed periodic reauthentication event required regardless of user activity. • Clearly communicate how and where to acquire technical assistance. For example, provide users with information such as a link to an online self-service feature, chat sessions or a phone number for help desk support. Ideally, sufficient information can be provided to enable users to recover from intermittent events on their own without outside intervention. Usability",
+          "rank": 3,
+          "score": 0.07216799
+        }
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a document research assistant. Answer the question using only the evidence below. Use the requested publication if it is named. If the evidence cannot answer the question, say what is missing. Cite supporting evidence using the chunk ID in square brackets. Keep the answer to three sentences or fewer."
+        },
+        {
+          "role": "user",
+          "content": "Question: Under SP 800-63B-4, users can enable MFA, but they can still sign in with just a password. Can we set the password minimum to eight characters?\n\nEvidence:\n[current-p025-w106] NIST SP 800-63B-4 | final July 2025 | PDF page 25\nAppendix A, Strength of Passwords. 3.1.1.2. Password Verifiers The following requirements apply to passwords. 1. Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length. Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor authentication processes to be shorter but SHALL require them to be a minimum of eight characters in length. 2. Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters. 3. Verifiers and CSPs SHOULD accept all printing ASCII [RFC20] characters and the space character in passwords. 4. Verifiers and CSPs SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5.\n\n[current-p098-w212] NIST SP 800-63B-4 | final July 2025 | PDF page 98\nprimarily on password length is presented herein. The use of passphrases (i.e., passwords with multiple words) is often an effective way to create a longer password. Many attacks associated with passwords are not affected by password complexity and length. Keystroke logging, phishing, and social engineering attacks are equally effective on lengthy and complex passwords as they are on simple ones. These attacks are outside of the scope of this Appendix. A.2. Length Password length is a primary factor in characterizing password strength [Strength] [Composition]. Passwords that are too short yield to brute-force attacks and dictionary attacks. The minimum password length required depends on the threat model being addressed. Online attacks in which the attacker attempts to log in by guessing the password can be mitigated by limiting the permitted login\n\n[archived-p064-w000] NIST SP 800-63B | withdrawn 2025-08-01 | PDF page 64\nNIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 53 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b • To prevent users from needing to reauthenticate due to user inactivity, prompt users in order to trigger activity just before (e.g., 2 minutes) an inactivity timeout would otherwise occur. • Prompt users with adequate time (e.g., 1 hour) to save their work before the fixed periodic reauthentication event required regardless of user activity. • Clearly communicate how and where to acquire technical assistance. For example, provide users with information such as a link to an online self-service feature, chat sessions or a phone number for help desk support. Ideally, sufficient information can be provided to enable users to recover from intermittent events on their own without outside intervention. Usability"
+        }
+      ],
+      "answer": "The evidence provided does not directly address the question of setting the password minimum to eight characters. The document mentions that password verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters, but it does not specify a minimum length requirement. Therefore, the answer is missing.",
+      "finish_reason": "stop",
+      "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a document research assistant. Answer the question using only the evidence below. Use the requested publication if it is named. If the evidence cannot answer the question, say what is missing. Cite supporting evidence using the chunk ID in square brackets. Keep the answer to three sentences or fewer."
+          },
+          {
+            "role": "user",
+            "content": "Question: Under SP 800-63B-4, users can enable MFA, but they can still sign in with just a password. Can we set the password minimum to eight characters?\n\nEvidence:\n[current-p025-w106] NIST SP 800-63B-4 | final July 2025 | PDF page 25\nAppendix A, Strength of Passwords. 3.1.1.2. Password Verifiers The following requirements apply to passwords. 1. Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length. Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor authentication processes to be shorter but SHALL require them to be a minimum of eight characters in length. 2. Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters. 3. Verifiers and CSPs SHOULD accept all printing ASCII [RFC20] characters and the space character in passwords. 4. Verifiers and CSPs SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5.\n\n[current-p098-w212] NIST SP 800-63B-4 | final July 2025 | PDF page 98\nprimarily on password length is presented herein. The use of passphrases (i.e., passwords with multiple words) is often an effective way to create a longer password. Many attacks associated with passwords are not affected by password complexity and length. Keystroke logging, phishing, and social engineering attacks are equally effective on lengthy and complex passwords as they are on simple ones. These attacks are outside of the scope of this Appendix. A.2. Length Password length is a primary factor in characterizing password strength [Strength] [Composition]. Passwords that are too short yield to brute-force attacks and dictionary attacks. The minimum password length required depends on the threat model being addressed. Online attacks in which the attacker attempts to log in by guessing the password can be mitigated by limiting the permitted login\n\n[archived-p064-w000] NIST SP 800-63B | withdrawn 2025-08-01 | PDF page 64\nNIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 53 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b • To prevent users from needing to reauthenticate due to user inactivity, prompt users in order to trigger activity just before (e.g., 2 minutes) an inactivity timeout would otherwise occur. • Prompt users with adequate time (e.g., 1 hour) to save their work before the fixed periodic reauthentication event required regardless of user activity. • Clearly communicate how and where to acquire technical assistance. For example, provide users with information such as a link to an online self-service feature, chat sessions or a phone number for help desk support. Ideally, sufficient information can be provided to enable users to recover from intermittent events on their own without outside intervention. Usability"
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 160,
+        "stream": false
+      }
+    }
+  ]
+}

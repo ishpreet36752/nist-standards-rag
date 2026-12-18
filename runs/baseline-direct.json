@@ -1,0 +1,247 @@
+{
+  "mode": "baseline",
+  "prompt": "standard",
+  "retrieve_only": false,
+  "settings": {
+    "retrieval": "cosine on word unigram/bigram TF-IDF, default tokenization, sublinear TF",
+    "window_words": 130,
+    "overlap_words": 24,
+    "top_k": 3,
+    "pymupdf": "1.28.2",
+    "scikit_learn": "1.8.0"
+  },
+  "publications": [
+    {
+      "key": "archived",
+      "title": "NIST SP 800-63B",
+      "status": "withdrawn 2025-08-01",
+      "filename": "nist-800-63b-archived.pdf",
+      "pdf_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf",
+      "catalogue_url": "https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final",
+      "pages": 80,
+      "chunks": 282,
+      "sha256": "ccfce7510a1267933f912d023306c6e7d485f21be63d271108b61aad6139127e"
+    },
+    {
+      "key": "current",
+      "title": "NIST SP 800-63B-4",
+      "status": "final July 2025",
+      "filename": "nist-800-63b-4.pdf",
+      "pdf_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf",
+      "catalogue_url": "https://csrc.nist.gov/pubs/sp/800/63/B/4/final",
+      "pages": 129,
+      "chunks": 442,
+      "sha256": "d9ab89576b5ae2cfb3ba37781110788dea27a85a5079496dbfc1a79834670afd"
+    }
+  ],
+  "runs": [
+    {
+      "case": "direct-single-factor",
+      "question": "Under NIST SP 800-63B-4, what is the minimum length of a password used as a single-factor authentication mechanism?",
+      "expected_source": {
+        "revision": "current",
+        "section": "3.1.1.2",
+        "pdf_page": 25,
+        "reference_excerpt": "Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length. Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor authentication processes to be shorter but SHALL require them to be a minimum of eight characters in length.",
+        "page_ranks_before_scoping": [
+          1,
+          40,
+          112
+        ],
+        "complete_rule_ranks_before_scoping": [
+          1
+        ]
+      },
+      "first_ten_unscoped_matches": [
+        {
+          "id": "current-p025-w106",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 25,
+          "first_word": 106,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "text": "Appendix A, Strength of Passwords. 3.1.1.2. Password Verifiers The following requirements apply to passwords. 1. Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length. Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor authentication processes to be shorter but SHALL require them to be a minimum of eight characters in length. 2. Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters. 3. Verifiers and CSPs SHOULD accept all printing ASCII [RFC20] characters and the space character in passwords. 4. Verifiers and CSPs SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5.",
+          "rank": 1,
+          "score": 0.19629643
+        },
+        {
+          "id": "current-p128-w000",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 128,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+          "text": "NIST SP 800-63B-4 July 2025 Digital Identity Guidelines Authentication and Authenticator Management Appendix E. Change Log This appendix is informative. This appendix provides an overview of the changes made to SP 800-63B since its initial release. • Removes Purpose, Definitions, and Abbreviations numbered sections and renumbers sections accordingly. The section numbers referenced below are the new section numbers. • Changes the name of memorized secrets to passwords • Section 2: Describes the use of fraud indicators rather than pre-authentication checks • Section 2.3.2: Reduces required FIPS 140 validation level for authenticators at AAL3 • Section 2.3.2: Requires a non-exportable cryptographic authenticator rather than a hardware-based authenticator at AAL3 • Section 3.1.1.2: Increases the minimum length of passwords used as a single authentication factor • Section 3.1.3: Disallows the comparison of",
+          "rank": 2,
+          "score": 0.14317299
+        },
+        {
+          "id": "current-p128-w106",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 128,
+          "first_word": 106,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+          "text": "at AAL3 • Section 3.1.1.2: Increases the minimum length of passwords used as a single authentication factor • Section 3.1.3: Disallows the comparison of secrets from primary and secondary channel for out-of-band authentication • Section 3.1.3.1: Removes the prohibition on the use of VoIP phone numbers for out-of-band authentication • Section 3.1.3.4: Recognizes multi-factor out-of-band authenticators that require an activation factor • Section 3.1.4 and Sec. 3.1.5: Removes “devices” from the authenticator name to recognize OTP applications • Section 3.1.6 and Sec. 3.1.7: Removes “software” and “device” distinction from the authenticator name and refers to them as “authenticator characteristics” • Section 3.1.7.3: Adds requirements for authentication using subscriber-controlled wallets • Section 3.1.7.4 and Appendix B: Adds requirements for syncable authenticators • Section 3.2.3: Updates biometric performance requirements and metrics •",
+          "rank": 3,
+          "score": 0.12094508
+        },
+        {
+          "id": "archived-p036-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 36,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 25 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b suitably secure processor integrated with the user endpoint itself (e.g., a hardware TPM). Although cryptographic devices contain software, they differ from cryptographic software authenticators in that all embedded software is under control of the CSP or issuer, and that the entire authenticator is subject to any applicable FIPS 140 requirements at the selected AAL. The secret key and its algorithm SHALL provide at least the minimum security length specified in the latest revision of SP 800-131A (112 bits as of the date of this publication). The challenge nonce SHALL be at least 64 bits in length. Approved cryptography SHALL be used. Each authentication operation using the authenticator SHOULD require the",
+          "rank": 4,
+          "score": 0.10537573
+        },
+        {
+          "id": "archived-p032-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 32,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=32",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 21 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b a biometric to obtain the OTP from the authenticator. Each use of the authenticator SHALL require the input of the additional factor. In addition to activation information, multi-factor OTP authenticators contain two persistent values. The first is a symmetric key that persists for the device’s lifetime. The second is a nonce that is either changed each time the authenticator is used or is based on a real-time clock. The secret key and its algorithm SHALL provide at least the minimum security strength specified in the latest revision of SP 800-131A (112 bits as of the date of this publication). The nonce SHALL be of sufficient length to ensure that it",
+          "rank": 5,
+          "score": 0.09704344
+        },
+        {
+          "id": "archived-p069-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 69,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=69",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 58 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b Multi-factor authenticators (e.g., multi-factor OTP devices, multi-factor cryptographic software, and multi-factor cryptographic devices) also inherit their secondary factor’s usability considerations. As biometrics are only allowed as an activation factor in multi-factor authentication solutions, usability considerations for biometrics are not included in Table 10-1 and are discussed in Section 10.4. Table 10-1 - Usability Considerations Summary by Authenticator Type Usability Consideration Memorized secrets Look-up Secrets Out of Band Single Factor OTP Device Multi-Factor OTP Device Single Factor Cryptographic Software Single Factor Cryptographic Device Multi-Factor Cryptographic Software Multi-Factor Cryptographic Device Typical Usage Authenticator availability – authenticators readily in user’s possession          Plain language for",
+          "rank": 6,
+          "score": 0.09696227
+        },
+        {
+          "id": "archived-p020-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 20,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=20",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 9 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b 4.3.1 Permitted Authenticator Types AAL3 authentication SHALL occur by the use of one of a combination of authenticators satisfying the requirements in Section 4.3. Possible combinations are: • Multi-Factor Cryptographic Device (Section 5.1.9) • Single-Factor Cryptographic Device (Section 5.1.7) used in conjunction with Memorized Secret (Section 5.1.1) • Multi-Factor OTP device (software or hardware) (Section 5.1.5) used in conjunction with a Single-Factor Cryptographic Device (Section 5.1.7) • Multi-Factor OTP Device (hardware only) (Section 5.1.5) used in conjunction with a Single-Factor Cryptographic Software (Section 5.1.6) • Single-Factor OTP Device (hardware only) (Section 5.1.4) used in conjunction with a Multi-Factor Cryptographic Software Authenticator (Section 5.1.8) • Single-Factor OTP Device (hardware only) (Section",
+          "rank": 7,
+          "score": 0.09671193
+        },
+        {
+          "id": "archived-p018-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 18,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=18",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 7 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b 4.2.1 Permitted Authenticator Types At AAL2, authentication SHALL occur by the use of either a multi-factor authenticator or a combination of two single-factor authenticators. A multi-factor authenticator requires two factors to execute a single authentication event, such as a cryptographically-secure device with an integrated biometric sensor that is required to activate the device. Authenticator requirements are specified in Section 5. When a multi-factor authenticator is used, any of the following MAY be used: • Multi-Factor OTP Device (Section 5.1.5) • Multi-Factor Cryptographic Software (Section 5.1.8) • Multi-Factor Cryptographic Device (Section 5.1.9) When a combination of two single-factor authenticators is used, it SHALL include a Memorized Secret authenticator (Section 5.1.1) and",
+          "rank": 8,
+          "score": 0.0956008
+        },
+        {
+          "id": "archived-p070-w000",
+          "publication": "NIST SP 800-63B",
+          "revision": "archived",
+          "status": "withdrawn 2025-08-01",
+          "pdf_page": 70,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=70",
+          "text": "NIST SP 800-63B DIGITAL IDENTITY GUIDELINES: AUTHENTICATION & LIFECYCLE MANAGEMENT 59 This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b Usability Consideration Memorized secrets Look-up Secrets Out of Band Single Factor OTP Device Multi-Factor OTP Device Single Factor Cryptographic Software Single Factor Cryptographic Device Multi-Factor Cryptographic Software Multi-Factor Cryptographic Device Physical input required (such as pressing a button)   Cryptographic keys need for descriptive and meaningful names    Complexity and size of the prompts  Authentication to secondary device to access the authentication secret  Continuous hardware connection not required  Intermittent Events Reauthentication due to user inactivity          Fixed periodic reauthentication          Provisions for technical assistance    ",
+          "rank": 9,
+          "score": 0.08949977
+        },
+        {
+          "id": "current-p088-w000",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 88,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=88",
+          "text": "NIST SP 800-63B-4 July 2025 Digital Identity Guidelines Authentication and Authenticator Management Usability Considerations Single-Factor Cryptographic Multi-Factor OTP Single-Factor OTP Out-of-Band Devices Look-Up Secrets Passwords • • • • • • • Authenticator availability - authenticators readily in user’s possession • • • • • • • • • • • • • • • • • • • Plain language for user-facing text (e.g., instructions, prompts, notiﬁcations, error messages) Legibility of user-facing text or text entered by users Unmasked text entry Support text entry - length of 64 characters, copy and paste • • • • • • • • • • • • • • • • • • • • • Delayed masking during text entry Adequate time allowed for text entry Entry errors - Need clear",
+          "rank": 10,
+          "score": 0.08846504
+        }
+      ],
+      "evidence_sent": [
+        {
+          "id": "current-p025-w106",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 25,
+          "first_word": 106,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+          "text": "Appendix A, Strength of Passwords. 3.1.1.2. Password Verifiers The following requirements apply to passwords. 1. Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length. Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor authentication processes to be shorter but SHALL require them to be a minimum of eight characters in length. 2. Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters. 3. Verifiers and CSPs SHOULD accept all printing ASCII [RFC20] characters and the space character in passwords. 4. Verifiers and CSPs SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5.",
+          "rank": 1,
+          "score": 0.19629643
+        },
+        {
+          "id": "current-p128-w000",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 128,
+          "first_word": 0,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+          "text": "NIST SP 800-63B-4 July 2025 Digital Identity Guidelines Authentication and Authenticator Management Appendix E. Change Log This appendix is informative. This appendix provides an overview of the changes made to SP 800-63B since its initial release. • Removes Purpose, Definitions, and Abbreviations numbered sections and renumbers sections accordingly. The section numbers referenced below are the new section numbers. • Changes the name of memorized secrets to passwords • Section 2: Describes the use of fraud indicators rather than pre-authentication checks • Section 2.3.2: Reduces required FIPS 140 validation level for authenticators at AAL3 • Section 2.3.2: Requires a non-exportable cryptographic authenticator rather than a hardware-based authenticator at AAL3 • Section 3.1.1.2: Increases the minimum length of passwords used as a single authentication factor • Section 3.1.3: Disallows the comparison of",
+          "rank": 2,
+          "score": 0.14317299
+        },
+        {
+          "id": "current-p128-w106",
+          "publication": "NIST SP 800-63B-4",
+          "revision": "current",
+          "status": "final July 2025",
+          "pdf_page": 128,
+          "first_word": 106,
+          "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+          "text": "at AAL3 • Section 3.1.1.2: Increases the minimum length of passwords used as a single authentication factor • Section 3.1.3: Disallows the comparison of secrets from primary and secondary channel for out-of-band authentication • Section 3.1.3.1: Removes the prohibition on the use of VoIP phone numbers for out-of-band authentication • Section 3.1.3.4: Recognizes multi-factor out-of-band authenticators that require an activation factor • Section 3.1.4 and Sec. 3.1.5: Removes “devices” from the authenticator name to recognize OTP applications • Section 3.1.6 and Sec. 3.1.7: Removes “software” and “device” distinction from the authenticator name and refers to them as “authenticator characteristics” • Section 3.1.7.3: Adds requirements for authentication using subscriber-controlled wallets • Section 3.1.7.4 and Appendix B: Adds requirements for syncable authenticators • Section 3.2.3: Updates biometric performance requirements and metrics •",
+          "rank": 3,
+          "score": 0.12094508
+        }
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a document research assistant. Answer the question using only the evidence below. Use the requested publication if it is named. If the evidence cannot answer the question, say what is missing. Cite supporting evidence using the chunk ID in square brackets. Keep the answer to three sentences or fewer."
+        },
+        {
+          "role": "user",
+          "content": "Question: Under NIST SP 800-63B-4, what is the minimum length of a password used as a single-factor authentication mechanism?\n\nEvidence:\n[current-p025-w106] NIST SP 800-63B-4 | final July 2025 | PDF page 25\nAppendix A, Strength of Passwords. 3.1.1.2. Password Verifiers The following requirements apply to passwords. 1. Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length. Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor authentication processes to be shorter but SHALL require them to be a minimum of eight characters in length. 2. Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters. 3. Verifiers and CSPs SHOULD accept all printing ASCII [RFC20] characters and the space character in passwords. 4. Verifiers and CSPs SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5.\n\n[current-p128-w000] NIST SP 800-63B-4 | final July 2025 | PDF page 128\nNIST SP 800-63B-4 July 2025 Digital Identity Guidelines Authentication and Authenticator Management Appendix E. Change Log This appendix is informative. This appendix provides an overview of the changes made to SP 800-63B since its initial release. • Removes Purpose, Definitions, and Abbreviations numbered sections and renumbers sections accordingly. The section numbers referenced below are the new section numbers. • Changes the name of memorized secrets to passwords • Section 2: Describes the use of fraud indicators rather than pre-authentication checks • Section 2.3.2: Reduces required FIPS 140 validation level for authenticators at AAL3 • Section 2.3.2: Requires a non-exportable cryptographic authenticator rather than a hardware-based authenticator at AAL3 • Section 3.1.1.2: Increases the minimum length of passwords used as a single authentication factor • Section 3.1.3: Disallows the comparison of\n\n[current-p128-w106] NIST SP 800-63B-4 | final July 2025 | PDF page 128\nat AAL3 • Section 3.1.1.2: Increases the minimum length of passwords used as a single authentication factor • Section 3.1.3: Disallows the comparison of secrets from primary and secondary channel for out-of-band authentication • Section 3.1.3.1: Removes the prohibition on the use of VoIP phone numbers for out-of-band authentication • Section 3.1.3.4: Recognizes multi-factor out-of-band authenticators that require an activation factor • Section 3.1.4 and Sec. 3.1.5: Removes “devices” from the authenticator name to recognize OTP applications • Section 3.1.6 and Sec. 3.1.7: Removes “software” and “device” distinction from the authenticator name and refers to them as “authenticator characteristics” • Section 3.1.7.3: Adds requirements for authentication using subscriber-controlled wallets • Section 3.1.7.4 and Appendix B: Adds requirements for syncable authenticators • Section 3.2.3: Updates biometric performance requirements and metrics •"
+        }
+      ],
+      "answer": "The minimum length of a password used as a single-factor authentication mechanism, as per NIST SP 800-63B-4, is 15 characters.",
+      "finish_reason": "stop",
+      "model_reported": "qwen2.5-1.5b-instruct-q4_k_m",
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a document research assistant. Answer the question using only the evidence below. Use the requested publication if it is named. If the evidence cannot answer the question, say what is missing. Cite supporting evidence using the chunk ID in square brackets. Keep the answer to three sentences or fewer."
+          },
+          {
+            "role": "user",
+            "content": "Question: Under NIST SP 800-63B-4, what is the minimum length of a password used as a single-factor authentication mechanism?\n\nEvidence:\n[current-p025-w106] NIST SP 800-63B-4 | final July 2025 | PDF page 25\nAppendix A, Strength of Passwords. 3.1.1.2. Password Verifiers The following requirements apply to passwords. 1. Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length. Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor authentication processes to be shorter but SHALL require them to be a minimum of eight characters in length. 2. Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters. 3. Verifiers and CSPs SHOULD accept all printing ASCII [RFC20] characters and the space character in passwords. 4. Verifiers and CSPs SHOULD accept Unicode [ISO/ISC 10646] characters in passwords. Each Unicode code point SHALL be counted as a single character when evaluating password length. 5.\n\n[current-p128-w000] NIST SP 800-63B-4 | final July 2025 | PDF page 128\nNIST SP 800-63B-4 July 2025 Digital Identity Guidelines Authentication and Authenticator Management Appendix E. Change Log This appendix is informative. This appendix provides an overview of the changes made to SP 800-63B since its initial release. • Removes Purpose, Definitions, and Abbreviations numbered sections and renumbers sections accordingly. The section numbers referenced below are the new section numbers. • Changes the name of memorized secrets to passwords • Section 2: Describes the use of fraud indicators rather than pre-authentication checks • Section 2.3.2: Reduces required FIPS 140 validation level for authenticators at AAL3 • Section 2.3.2: Requires a non-exportable cryptographic authenticator rather than a hardware-based authenticator at AAL3 • Section 3.1.1.2: Increases the minimum length of passwords used as a single authentication factor • Section 3.1.3: Disallows the comparison of\n\n[current-p128-w106] NIST SP 800-63B-4 | final July 2025 | PDF page 128\nat AAL3 • Section 3.1.1.2: Increases the minimum length of passwords used as a single authentication factor • Section 3.1.3: Disallows the comparison of secrets from primary and secondary channel for out-of-band authentication • Section 3.1.3.1: Removes the prohibition on the use of VoIP phone numbers for out-of-band authentication • Section 3.1.3.4: Recognizes multi-factor out-of-band authenticators that require an activation factor • Section 3.1.4 and Sec. 3.1.5: Removes “devices” from the authenticator name to recognize OTP applications • Section 3.1.6 and Sec. 3.1.7: Removes “software” and “device” distinction from the authenticator name and refers to them as “authenticator characteristics” • Section 3.1.7.3: Adds requirements for authentication using subscriber-controlled wallets • Section 3.1.7.4 and Appendix B: Adds requirements for syncable authenticators • Section 3.2.3: Updates biometric performance requirements and metrics •"
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 160,
+        "stream": false
+      }
+    }
+  ]
+}
