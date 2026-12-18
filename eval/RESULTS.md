@@ -1,5 +1,7 @@
 # Twelve case RAG evaluation
 
+[Follow-up three-way applicability evaluation](APPLICABILITY.md)
+
 The [fixture](cases.json) sets out the questions, expected decisions, and reference spans. The [run record](results.json) contains the original model outputs, released answers, citation errors, and ranked source references for every case.
 
 Both arms used Qwen2.5-1.5B-Instruct Q4_K_M on llama.cpp `b13435`, with a 256-token limit and temperature zero. Both received the same top-three passages from the existing TF-IDF retriever. The checked arm changed the instruction and output schema and applied a citation gate. The gate checks provenance and sends a verification-failed response if a required citation fails. The per-case review below evaluates the decision and its applicability independently of that gate.

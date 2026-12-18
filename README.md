@@ -53,7 +53,9 @@ python eval_suite.py --output .runtime/local-eval-results.json
 
 `--fetch-dgca` downloads the official PDF and checks its SHA-256. You can also save the [official snapshot](https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView) to `data/dgca-fdtl-issue-iii-rev-2.pdf` and let the evaluator check it. The two DGCA questions are historical reading exercises about the named revision. Run with `--retrieve-only` and a separate output path to inspect evidence coverage without the model. Results retain the ranked chunk IDs, source pages, hashes, and both model outputs.
 
-The checked path validates that quotes match the cited chunks after whitespace normalization, and that cited NIST editions match the editions explicitly requested. Its verifier checks citation provenance. The [results analysis](eval/RESULTS.md) separately grades whether the cited evidence supports the answer and whether the answer applies the right condition.
+The checked path validates quote text and the explicitly requested edition. The applicability path adds audited logic for the NIST password-length clause and the historical DGCA scheme-approval transition, using the retrieved text and scenario facts. It falls back to the checked answer outside those clauses. [Three-way comparison](eval/APPLICABILITY.md) · [Original two-arm results](eval/RESULTS.md)
+
+By default, `eval_suite.py` runs all three paths. `--replay-model-arms <run-file>` can combine a separately captured baseline and checked run with the applicability path after verifying the fixture, settings, ranked evidence, and publication hashes.
 
 ## Sources
 

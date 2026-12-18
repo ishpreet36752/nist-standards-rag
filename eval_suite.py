@@ -1,4 +1,4 @@
-"""Replay a fixed evidence set through the baseline and a citation-checked answer path."""
+"""Compare the baseline, citation checks, and clause applicability on fixed evidence."""
 
 import argparse
 from hashlib import sha256
@@ -10,6 +10,7 @@ from urllib.request import urlopen
 import pymupdf
 import sklearn
 
+from applicability import decide_applicability
 from experiment import (
     OVERLAP_WORDS, PUBLICATIONS, ROOT, SYSTEM_PROMPT, TOP_K, WINDOW_WORDS,
     Publication, build_index, load_corpus, model_input, rank_chunks, run_model,
@@ -82,15 +83,19 @@ def baseline_citations(answer, evidence, question):
 
 
 def verify_answer(raw, finish_reason, evidence, question):
-    errors, citations = [], []
     try:
         candidate = json.loads(raw)
     except (TypeError, ValueError):
         candidate = None
+    errors = [] if finish_reason == "stop" else [f"incomplete_generation:{finish_reason}"]
+    return verify_candidate(candidate, evidence, question, errors)
+
+
+def verify_candidate(candidate, evidence, question, errors=None):
+    errors = [] if errors is None else list(errors)
+    citations = []
     hits = {hit["id"]: hit for hit in evidence}
     editions = requested_nist_editions(question)
-    if finish_reason != "stop":
-        errors.append(f"incomplete_generation:{finish_reason}")
     if not isinstance(candidate, dict) or set(candidate) != {"status", "answer", "citations"}:
         errors.append("invalid_answer_shape")
     else:
@@ -131,6 +136,18 @@ def verify_answer(raw, finish_reason, evidence, question):
     return {"status": candidate["status"], "answer": answer, "citations": citations, "errors": [], "candidate": candidate}
 
 
+def applicability_answer(question, library, evidence, checked):
+    decision = decide_applicability(question, library, evidence, requested_nist_editions(question))
+    if decision is None:
+        result = checked
+        trace = {"origin": "citation_checked"}
+    else:
+        candidate = {"status": decision.status, "answer": decision.answer, "citations": decision.citations}
+        result = verify_candidate(candidate, evidence, question)
+        trace = {"origin": "audited_rule", "rule": decision.rule, "facts": decision.facts}
+    return {**{key: result[key] for key in ("status", "answer", "citations", "errors")}, **trace}
+
+
 def read_fixture():
     return json.loads(FIXTURE.read_text(encoding="utf-8"))
 
@@ -158,8 +175,23 @@ def supporting_chunks(span, evidence):
 
 def run_suite(args):
     fixture = read_fixture()
+    method = {
+        "model": args.model, "temperature": 0, "seed": 42, "max_tokens": MAX_TOKENS,
+        "top_k": TOP_K, "window_words": WINDOW_WORDS, "overlap_words": OVERLAP_WORDS,
+        "pymupdf": pymupdf.VersionBind, "scikit_learn": sklearn.__version__,
+        "baseline_system_prompt": SYSTEM_PROMPT, "checked_system_prompt": CHECKED_PROMPT,
+        "checked_response_format": RESPONSE_FORMAT, "fixture_sha256": digest(FIXTURE.read_text(encoding="utf-8")),
+        "retrieve_only": args.retrieve_only,
+    }
+    replay = None
+    if args.replay_model_arms:
+        replay = json.loads(args.replay_model_arms.read_text(encoding="utf-8"))
+        if any(replay["method"].get(key) != value for key, value in method.items()):
+            raise ValueError("Model replay settings or fixture differ from this evaluation")
+        if len(replay["runs"]) != len(fixture["cases"]):
+            raise ValueError("Model replay must contain all cases")
     corpora, runs = {}, []
-    for case in fixture["cases"]:
+    for row, case in enumerate(fixture["cases"]):
         library = case["library"]
         if library not in corpora:
             if library == "dgca":
@@ -183,9 +215,16 @@ def run_suite(args):
                               "text_sha256": digest(hit["text"])} for hit in evidence],
                "user_prompt_sha256": digest(base_input[1]["content"]), "supporting_chunks": span_hits}
         if not args.retrieve_only:
-            baseline = run_model(args.endpoint, args.model, base_input, max_tokens=MAX_TOKENS)
-            checked = run_model(args.endpoint, args.model, checked_input, max_tokens=MAX_TOKENS,
-                                response_format=RESPONSE_FORMAT)
+            if replay is None:
+                baseline = run_model(args.endpoint, args.model, base_input, max_tokens=MAX_TOKENS)
+                checked = run_model(args.endpoint, args.model, checked_input, max_tokens=MAX_TOKENS,
+                                    response_format=RESPONSE_FORMAT)
+            else:
+                saved = replay["runs"][row]
+                if any(saved.get(key) != value for key, value in run.items()):
+                    raise ValueError(f"Model replay context differs for {case['id']}")
+                baseline = saved["baseline"]
+                checked = {**saved["checked"], "answer": saved["checked"]["raw"]}
             run["baseline"] = {
                 "answer": baseline["answer"], "finish_reason": baseline["finish_reason"],
                 "model_reported": baseline["model_reported"],
@@ -196,10 +235,11 @@ def run_suite(args):
                 "raw": checked["answer"], "finish_reason": checked["finish_reason"],
                 "model_reported": checked["model_reported"],
             }
+            run["applicability"] = applicability_answer(case["question"], library, evidence, run["checked"])
         runs.append(run)
         hits = sum(bool(ids) for ids in span_hits.values())
         print(f"{case['id']}: evidence {hits}/{len(span_hits)}"
-              + (f", checked {run['checked']['status']}" if not args.retrieve_only else ""), flush=True)
+              + (f", applicability {run['applicability']['status']}" if not args.retrieve_only else ""), flush=True)
     answerable = [r for r in runs if r["supporting_chunks"]]
     summary = {"cases": len(runs), "cases_with_reference_spans": len(answerable),
                "all_reference_spans_retrieved": sum(all(r["supporting_chunks"].values()) for r in answerable)}
@@ -208,16 +248,15 @@ def run_suite(args):
             "baseline_with_valid_chunk_pointer": sum(bool(r["baseline"]["citations"]) for r in runs),
             "checked_with_verified_quote": sum(bool(r["checked"]["citations"]) for r in runs),
             "checked_blocked": sum(r["checked"]["status"] == "verification_failed" for r in runs),
+            "applicability_with_verified_quote": sum(bool(r["applicability"]["citations"]) for r in runs),
+            "applicability_blocked": sum(r["applicability"]["status"] == "verification_failed" for r in runs),
+            "audited_rule_cases": sum(r["applicability"]["origin"] == "audited_rule" for r in runs),
         })
-    return {"method": {
-        "model": args.model, "temperature": 0, "seed": 42, "max_tokens": MAX_TOKENS,
-        "top_k": TOP_K, "window_words": WINDOW_WORDS, "overlap_words": OVERLAP_WORDS,
-        "pymupdf": pymupdf.VersionBind, "scikit_learn": sklearn.__version__,
-        "baseline_system_prompt": SYSTEM_PROMPT, "checked_system_prompt": CHECKED_PROMPT,
-        "checked_response_format": RESPONSE_FORMAT, "fixture_sha256": digest(FIXTURE.read_text(encoding="utf-8")),
-        "retrieve_only": args.retrieve_only,
-    }, "publications": {library: corpus[3] for library, corpus in corpora.items()},
-        "summary": summary, "runs": runs}
+    publications = {library: corpus[3] for library, corpus in corpora.items()}
+    if replay and replay["publications"] != publications:
+        raise ValueError("Model replay used different publication snapshots")
+    return {"method": {**method, "applicability": "Audited clause and scenario fact; citation-checked fallback"},
+            "publications": publications, "summary": summary, "runs": runs}
 
 
 def main():
@@ -226,8 +265,11 @@ def main():
     parser.add_argument("--retrieve-only", action="store_true")
     parser.add_argument("--model", default="qwen2.5-1.5b-instruct-q4_k_m")
     parser.add_argument("--endpoint", default="http://127.0.0.1:8817/v1/chat/completions")
-    parser.add_argument("--output", type=Path, default=ROOT / "eval" / "results.json")
+    parser.add_argument("--replay-model-arms", type=Path, help="reuse a verified baseline and checked run on identical evidence")
+    parser.add_argument("--output", type=Path, default=ROOT / "eval" / "applicability-results.json")
     args = parser.parse_args()
+    if args.retrieve_only and args.replay_model_arms:
+        parser.error("--replay-model-arms requires generation results")
     if args.fetch_dgca:
         print(dgca_file(fetch=True))
         return
