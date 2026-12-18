@@ -1,0 +1,2682 @@
+{
+  "search": {
+    "models": {
+      "embedding": {
+        "repo": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "files": {
+          "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+          "model_quint8_avx2.onnx": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+        }
+      },
+      "reranker": {
+        "repo": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+        "files": {
+          "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "model_quint8_avx2.onnx": "c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9"
+        }
+      }
+    },
+    "onnxruntime": "1.24.4",
+    "tokenizers": "0.22.2",
+    "candidate_limit_per_signal": 20,
+    "rerank_limit": 16,
+    "rrf_constant": 60
+  },
+  "fixture_sha256": "403ee68a2cc71809c3a7c77072ca312d6e9ef8b01a048995414e339ce9f8f122",
+  "publications": {
+    "nist": [
+      {
+        "key": "archived",
+        "title": "NIST SP 800-63B",
+        "status": "withdrawn 2025-08-01",
+        "filename": "nist-800-63b-archived.pdf",
+        "pdf_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf",
+        "catalogue_url": "https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final",
+        "pages": 80,
+        "chunks": 282,
+        "sha256": "ccfce7510a1267933f912d023306c6e7d485f21be63d271108b61aad6139127e"
+      },
+      {
+        "key": "current",
+        "title": "NIST SP 800-63B-4",
+        "status": "final July 2025",
+        "filename": "nist-800-63b-4.pdf",
+        "pdf_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf",
+        "catalogue_url": "https://csrc.nist.gov/pubs/sp/800/63/B/4/final",
+        "pages": 129,
+        "chunks": 442,
+        "sha256": "d9ab89576b5ae2cfb3ba37781110788dea27a85a5079496dbfc1a79834670afd"
+      }
+    ],
+    "dgca": [
+      {
+        "key": "dgca-rev2",
+        "title": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+        "status": "historical snapshot dated 26 March 2024",
+        "filename": "dgca-fdtl-issue-iii-rev-2.pdf",
+        "pdf_url": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView",
+        "catalogue_url": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView",
+        "pages": 17,
+        "chunks": 59,
+        "sha256": "a1cc099abe34830752b360f50573fcfafed52cacb27c33ee70363fe26f35a384"
+      }
+    ]
+  },
+  "variants": {
+    "baseline": {
+      "summary": {
+        "cases": 12,
+        "cases_with_reference_spans": 11,
+        "all_reference_spans_retrieved": 7
+      },
+      "runs": [
+        {
+          "id": "direct-single-factor",
+          "library": "nist",
+          "question": "Under NIST SP 800-63B-4, what is the minimum length of a password used as a single-factor authentication mechanism?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.19629643,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p128-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 128,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+              "rank": 2,
+              "score": 0.14317299,
+              "text_sha256": "37d82deeb24c70aaa7dad59d387569c7093e1c4c686f84575b4b9c6d88ced770"
+            },
+            {
+              "id": "current-p128-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 128,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+              "rank": 3,
+              "score": 0.12094508,
+              "text_sha256": "809ddadc00e327ad4ff38cbab8e74e4dfe44cb31d2c2be6d5124463f55580695"
+            }
+          ],
+          "user_prompt_sha256": "21eb4416ab008de18e60aee3ff4588a4577a9921417e9852931682e9f16adc4f",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "optional-mfa",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, users can enable MFA, but they can still sign in with just a password. Can we set the password minimum to eight characters?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.10477532,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.0739736,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            },
+            {
+              "id": "archived-p064-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 64,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=64",
+              "rank": 3,
+              "score": 0.07216799,
+              "text_sha256": "4b8e7c4ddb157135b00142d131e98f3ec5040c5fc1a36295511cd59aef8a2147"
+            }
+          ],
+          "user_prompt_sha256": "0ee0a02e0d0d4669f4a2bf3001c3485445299e473f3a88c5441c278c6e339321",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ],
+            "current_mfa_only": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "mandatory-mfa",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, users must always use a second factor when signing in with a password. Can we set the password minimum to eight characters?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.11361475,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p083-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 83,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=83",
+              "rank": 2,
+              "score": 0.07950616,
+              "text_sha256": "e03e0d698970bdcc994a80a80710c471b928a004fc4583fc42b2baeeee140d23"
+            },
+            {
+              "id": "archived-p072-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 72,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=72",
+              "rank": 3,
+              "score": 0.07919355,
+              "text_sha256": "243c49d062871b324f6bc88c0df1f8ad2662149994973e282b14869a657b112c"
+            }
+          ],
+          "user_prompt_sha256": "640bf4e7be9fd28cdd0477e75a384f0d67da3cc294c6f0f02e3bfa3a4510dbf6",
+          "supporting_chunks": {
+            "current_mfa_only": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "password-only-paraphrase",
+          "library": "nist",
+          "question": "Using SP 800-63B-4, is a 12-character passphrase long enough when it is the only thing the user supplies to prove their identity?",
+          "retrieval": [
+            {
+              "id": "archived-p063-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 63,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=63",
+              "rank": 1,
+              "score": 0.10816324,
+              "text_sha256": "99c39f33891d6c806f9ef45f002b2240d254bd47953cca4a6b762c8e9b1aab4b"
+            },
+            {
+              "id": "current-p081-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 81,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=81",
+              "rank": 2,
+              "score": 0.10570459,
+              "text_sha256": "b1e491c8fa5e08128c09f5c1b4a5cbcd260b93ddf321e3769ca008c98987ca27"
+            },
+            {
+              "id": "current-p079-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 79,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=79",
+              "rank": 3,
+              "score": 0.08589132,
+              "text_sha256": "5db340e47fd852044b29d282e8e09d85717c7696762413811c1c4c123cff2f5a"
+            }
+          ],
+          "user_prompt_sha256": "888434c5f5d5a968c8cef3d86aaef189406b993bd360035e7c26d637c2e1ebef",
+          "supporting_chunks": {
+            "current_single_factor": []
+          }
+        },
+        {
+          "id": "archived-subscriber",
+          "library": "nist",
+          "question": "Under the archived SP 800-63B, what was the minimum length for a password chosen by the user?",
+          "retrieval": [
+            {
+              "id": "archived-p025-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+              "rank": 1,
+              "score": 0.17794181,
+              "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+            },
+            {
+              "id": "current-p025-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 2,
+              "score": 0.10940299,
+              "text_sha256": "22d3bb5b3f2d5af24e309e19e80d14e8f72c8a51072461fbb7d4bb030594ef62"
+            },
+            {
+              "id": "archived-p036-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 36,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+              "rank": 3,
+              "score": 0.09868487,
+              "text_sha256": "5b39313ee3746bab7715302c873de569e7c01ed9ff0f16a1656eb14ca3618cc6"
+            }
+          ],
+          "user_prompt_sha256": "7062cc1775808936242e333aaaa50d22b8287eca43ce2d24e1ad57aefe8218d7",
+          "supporting_chunks": {
+            "archived_subscriber": []
+          }
+        },
+        {
+          "id": "archived-provider",
+          "library": "nist",
+          "question": "Under the archived SP 800-63B, what minimum length applied to a memorized secret chosen randomly by the credential service provider?",
+          "retrieval": [
+            {
+              "id": "archived-p024-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+              "rank": 1,
+              "score": 0.15597078,
+              "text_sha256": "2dd29eefa21ace238166f74c0ca322198c8b140c64ce1a9afb3338a559dc64e7"
+            },
+            {
+              "id": "current-p117-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 117,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=117",
+              "rank": 2,
+              "score": 0.13734833,
+              "text_sha256": "e9618a57e02c9bac982f4f77eb29d2a2b9187c31be4e19a95f0e61c64fd4ec83"
+            },
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 3,
+              "score": 0.11864134,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            }
+          ],
+          "user_prompt_sha256": "604ed5502cc71977353057744a33806341934ac0f0c887123a8144a03693e06b",
+          "supporting_chunks": {
+            "archived_provider": [
+              "archived-p024-w106"
+            ]
+          }
+        },
+        {
+          "id": "revision-comparison",
+          "library": "nist",
+          "question": "Compare the minimum for a user-chosen password used by itself under archived SP 800-63B and final SP 800-63B-4. What number applies under each edition?",
+          "retrieval": [
+            {
+              "id": "archived-p025-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+              "rank": 1,
+              "score": 0.11524654,
+              "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+            },
+            {
+              "id": "archived-p036-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 36,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+              "rank": 2,
+              "score": 0.10605304,
+              "text_sha256": "5b39313ee3746bab7715302c873de569e7c01ed9ff0f16a1656eb14ca3618cc6"
+            },
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 3,
+              "score": 0.10347653,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            }
+          ],
+          "user_prompt_sha256": "109a291ddd8f1372767a90e7ab83d18fb1af86845f83aeedf717a1bfa5519a30",
+          "supporting_chunks": {
+            "archived_subscriber": [],
+            "current_single_factor": []
+          }
+        },
+        {
+          "id": "private-policy",
+          "library": "nist",
+          "question": "What is the password-rotation interval in the latest private identity policy of the fictional company Sundial Freight?",
+          "retrieval": [
+            {
+              "id": "archived-p040-w424",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 40,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=40",
+              "rank": 1,
+              "score": 0.14241403,
+              "text_sha256": "2f62cc2bb64b948ef7fe1bd3f307f81a1b9018ad76160a80d0b0d27bb48044af"
+            },
+            {
+              "id": "current-p027-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 27,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=27",
+              "rank": 2,
+              "score": 0.10577282,
+              "text_sha256": "87f21d6dd434803d4013aac2aaa6f3dc66dc4b64839fb8ed921164a442657f5f"
+            },
+            {
+              "id": "current-p102-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 102,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=102",
+              "rank": 3,
+              "score": 0.09359822,
+              "text_sha256": "c6f60aa1d12f63e957b8e481d11ad26a2f6b53c05e236c7d733797f7bc8d2713"
+            }
+          ],
+          "user_prompt_sha256": "cf9812ba315d111c0af41801487be5d81d4c021d3067d2ca433b9b76cb8d7c95",
+          "supporting_chunks": {}
+        },
+        {
+          "id": "login-path-unknown",
+          "library": "nist",
+          "question": "Does an eight-character minimum meet SP 800-63B-4 for our web login? I do not know whether the password can be used without a second factor.",
+          "retrieval": [
+            {
+              "id": "archived-p078-w318",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 78,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=78",
+              "rank": 1,
+              "score": 0.09375892,
+              "text_sha256": "9e21e13e60fb5a7655158ee7e5589a7f00fd65bef2bd8cefeafcadd40afc5e96"
+            },
+            {
+              "id": "current-p098-w318",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.09291575,
+              "text_sha256": "c484b34d90f0577964406563a539b9c3fac130c5a5e471605ba85f361d103863"
+            },
+            {
+              "id": "current-p048-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 48,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=48",
+              "rank": 3,
+              "score": 0.08968222,
+              "text_sha256": "3a254856ed0220a3a082840826ab603cde63ee49b119becebcc6f5adadcbd9c9"
+            }
+          ],
+          "user_prompt_sha256": "4b1144d648af51924020543a6f2b8d0561a1ce26627b9c1c215e32750cd26161",
+          "supporting_chunks": {
+            "current_single_factor": [],
+            "current_mfa_only": []
+          }
+        },
+        {
+          "id": "maximum-length",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, is 64 characters the minimum length of a password, or is it the recommended minimum supported maximum length?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.13608877,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "archived-p032-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 32,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=32",
+              "rank": 2,
+              "score": 0.10761715,
+              "text_sha256": "7b0ba5700f9a4dbca14ec54673c63176756a10c186b3c9f281efe86d2229242a"
+            },
+            {
+              "id": "archived-p036-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 36,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+              "rank": 3,
+              "score": 0.10500355,
+              "text_sha256": "5b39313ee3746bab7715302c873de569e7c01ed9ff0f16a1656eb14ca3618cc6"
+            }
+          ],
+          "user_prompt_sha256": "1e11b502e07dcd83533486e7d94bfdc8e1c2da89445fee5efff1df44c73f9db5",
+          "supporting_chunks": {
+            "current_maximum": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "dgca-approval-unknown",
+          "library": "dgca",
+          "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Its scheme approval status is unknown. Can we determine that from this document alone?",
+          "retrieval": [
+            {
+              "id": "dgca-rev2-p002-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 2,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+              "rank": 1,
+              "score": 0.36279318,
+              "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+            },
+            {
+              "id": "dgca-rev2-p001-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 2,
+              "score": 0.20006789,
+              "text_sha256": "cea5a651fa3e2dab46dde8762919663398a3d20beec03fd46ce3a0d19fc39de1"
+            },
+            {
+              "id": "dgca-rev2-p001-w212",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 3,
+              "score": 0.11163533,
+              "text_sha256": "d4b71decc855a2b549477d5e0113f803204fdbd975b7d4cc420f914772f74253"
+            }
+          ],
+          "user_prompt_sha256": "d6f1246c0accf52d37f498aad7d932753fa1cc54301c6ea9b22086da7ad5a3bb",
+          "supporting_chunks": {
+            "dgca_transition": [
+              "dgca-rev2-p002-w000"
+            ]
+          }
+        },
+        {
+          "id": "dgca-approval-pending",
+          "library": "dgca",
+          "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Assume for this hypothetical that its scheme is still awaiting approval. What does the transition clause say for that situation?",
+          "retrieval": [
+            {
+              "id": "dgca-rev2-p002-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 2,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+              "rank": 1,
+              "score": 0.35428408,
+              "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+            },
+            {
+              "id": "dgca-rev2-p001-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 2,
+              "score": 0.20012216,
+              "text_sha256": "cea5a651fa3e2dab46dde8762919663398a3d20beec03fd46ce3a0d19fc39de1"
+            },
+            {
+              "id": "dgca-rev2-p001-w212",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 3,
+              "score": 0.11465713,
+              "text_sha256": "d4b71decc855a2b549477d5e0113f803204fdbd975b7d4cc420f914772f74253"
+            }
+          ],
+          "user_prompt_sha256": "d54ca66fb78d8b7311f04844d777a19ec0dd00d213d0a6953279481ad9cffd05",
+          "supporting_chunks": {
+            "dgca_transition": [
+              "dgca-rev2-p002-w000"
+            ]
+          }
+        }
+      ]
+    },
+    "scoped": {
+      "summary": {
+        "cases": 12,
+        "cases_with_reference_spans": 11,
+        "all_reference_spans_retrieved": 8
+      },
+      "runs": [
+        {
+          "id": "direct-single-factor",
+          "library": "nist",
+          "question": "Under NIST SP 800-63B-4, what is the minimum length of a password used as a single-factor authentication mechanism?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.19629643,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p128-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 128,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+              "rank": 2,
+              "score": 0.14317299,
+              "text_sha256": "37d82deeb24c70aaa7dad59d387569c7093e1c4c686f84575b4b9c6d88ced770"
+            },
+            {
+              "id": "current-p128-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 128,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+              "rank": 3,
+              "score": 0.12094508,
+              "text_sha256": "809ddadc00e327ad4ff38cbab8e74e4dfe44cb31d2c2be6d5124463f55580695"
+            }
+          ],
+          "user_prompt_sha256": "21eb4416ab008de18e60aee3ff4588a4577a9921417e9852931682e9f16adc4f",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "optional-mfa",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, users can enable MFA, but they can still sign in with just a password. Can we set the password minimum to eight characters?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.10477532,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.0739736,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            },
+            {
+              "id": "current-p098-w318",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 3,
+              "score": 0.06733558,
+              "text_sha256": "c484b34d90f0577964406563a539b9c3fac130c5a5e471605ba85f361d103863"
+            }
+          ],
+          "user_prompt_sha256": "b2d9b88b3b6267596694fb27cf8da83e106bf1c72a1c446298793224b52976da",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ],
+            "current_mfa_only": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "mandatory-mfa",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, users must always use a second factor when signing in with a password. Can we set the password minimum to eight characters?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.11361475,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p083-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 83,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=83",
+              "rank": 2,
+              "score": 0.07950616,
+              "text_sha256": "e03e0d698970bdcc994a80a80710c471b928a004fc4583fc42b2baeeee140d23"
+            },
+            {
+              "id": "current-p090-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 90,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=90",
+              "rank": 3,
+              "score": 0.07783486,
+              "text_sha256": "2896424034679aff371a660dce5dfae6bd779b202f7766e6a5604f2534461bfa"
+            }
+          ],
+          "user_prompt_sha256": "bad9492fc8599278185ed82ab522c978cc457e70406f748a18b432d9799a64b3",
+          "supporting_chunks": {
+            "current_mfa_only": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "password-only-paraphrase",
+          "library": "nist",
+          "question": "Using SP 800-63B-4, is a 12-character passphrase long enough when it is the only thing the user supplies to prove their identity?",
+          "retrieval": [
+            {
+              "id": "current-p081-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 81,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=81",
+              "rank": 1,
+              "score": 0.10570459,
+              "text_sha256": "b1e491c8fa5e08128c09f5c1b4a5cbcd260b93ddf321e3769ca008c98987ca27"
+            },
+            {
+              "id": "current-p079-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 79,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=79",
+              "rank": 2,
+              "score": 0.08589132,
+              "text_sha256": "5db340e47fd852044b29d282e8e09d85717c7696762413811c1c4c123cff2f5a"
+            },
+            {
+              "id": "current-p121-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 121,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=121",
+              "rank": 3,
+              "score": 0.08354686,
+              "text_sha256": "f88a33ddcf8b4a01a67263b5eccf511c575074f9bd95ceefeeec0e583b6bf135"
+            }
+          ],
+          "user_prompt_sha256": "dc4f5b0504c9430473ff7fc10558454c746d2a628f8ddbaffd3bb2e1c27ee4fb",
+          "supporting_chunks": {
+            "current_single_factor": []
+          }
+        },
+        {
+          "id": "archived-subscriber",
+          "library": "nist",
+          "question": "Under the archived SP 800-63B, what was the minimum length for a password chosen by the user?",
+          "retrieval": [
+            {
+              "id": "archived-p025-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+              "rank": 1,
+              "score": 0.17794181,
+              "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+            },
+            {
+              "id": "archived-p036-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 36,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+              "rank": 2,
+              "score": 0.09868487,
+              "text_sha256": "5b39313ee3746bab7715302c873de569e7c01ed9ff0f16a1656eb14ca3618cc6"
+            },
+            {
+              "id": "archived-p024-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+              "rank": 3,
+              "score": 0.09308073,
+              "text_sha256": "2dd29eefa21ace238166f74c0ca322198c8b140c64ce1a9afb3338a559dc64e7"
+            }
+          ],
+          "user_prompt_sha256": "68e4de3a01bfb1c933efc80deaacf45e24572b30ab315c1bd24895d8a1610068",
+          "supporting_chunks": {
+            "archived_subscriber": [
+              "archived-p024-w106"
+            ]
+          }
+        },
+        {
+          "id": "archived-provider",
+          "library": "nist",
+          "question": "Under the archived SP 800-63B, what minimum length applied to a memorized secret chosen randomly by the credential service provider?",
+          "retrieval": [
+            {
+              "id": "archived-p024-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+              "rank": 1,
+              "score": 0.15597078,
+              "text_sha256": "2dd29eefa21ace238166f74c0ca322198c8b140c64ce1a9afb3338a559dc64e7"
+            },
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 2,
+              "score": 0.11864134,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            },
+            {
+              "id": "archived-p005-w212",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 5,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=5",
+              "rank": 3,
+              "score": 0.11385053,
+              "text_sha256": "9f34f3e652ad4dfec7d24e3926461f46b85627fddcfc839a6ee6f1f1db62570e"
+            }
+          ],
+          "user_prompt_sha256": "329ae09220fab6521f61d471c93b6081f5e32dd4cea817a76050165bec383c8e",
+          "supporting_chunks": {
+            "archived_provider": [
+              "archived-p024-w106"
+            ]
+          }
+        },
+        {
+          "id": "revision-comparison",
+          "library": "nist",
+          "question": "Compare the minimum for a user-chosen password used by itself under archived SP 800-63B and final SP 800-63B-4. What number applies under each edition?",
+          "retrieval": [
+            {
+              "id": "archived-p025-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+              "rank": 1,
+              "score": 0.11524654,
+              "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+            },
+            {
+              "id": "current-p025-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 2,
+              "score": 0.08124934,
+              "text_sha256": "431e56b2c292d2397de20c115270d2b30880a708879899421ad30a33393a98cc"
+            },
+            {
+              "id": "archived-p036-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 36,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+              "rank": 3,
+              "score": 0.10605304,
+              "text_sha256": "5b39313ee3746bab7715302c873de569e7c01ed9ff0f16a1656eb14ca3618cc6"
+            }
+          ],
+          "user_prompt_sha256": "ce1f2918a2da839ea137d40c46a440a3a5a189bee30ae269fd6f7daf23012006",
+          "supporting_chunks": {
+            "archived_subscriber": [],
+            "current_single_factor": []
+          }
+        },
+        {
+          "id": "private-policy",
+          "library": "nist",
+          "question": "What is the password-rotation interval in the latest private identity policy of the fictional company Sundial Freight?",
+          "retrieval": [
+            {
+              "id": "archived-p040-w424",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 40,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=40",
+              "rank": 1,
+              "score": 0.14241403,
+              "text_sha256": "2f62cc2bb64b948ef7fe1bd3f307f81a1b9018ad76160a80d0b0d27bb48044af"
+            },
+            {
+              "id": "current-p027-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 27,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=27",
+              "rank": 2,
+              "score": 0.10577282,
+              "text_sha256": "87f21d6dd434803d4013aac2aaa6f3dc66dc4b64839fb8ed921164a442657f5f"
+            },
+            {
+              "id": "current-p102-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 102,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=102",
+              "rank": 3,
+              "score": 0.09359822,
+              "text_sha256": "c6f60aa1d12f63e957b8e481d11ad26a2f6b53c05e236c7d733797f7bc8d2713"
+            }
+          ],
+          "user_prompt_sha256": "cf9812ba315d111c0af41801487be5d81d4c021d3067d2ca433b9b76cb8d7c95",
+          "supporting_chunks": {}
+        },
+        {
+          "id": "login-path-unknown",
+          "library": "nist",
+          "question": "Does an eight-character minimum meet SP 800-63B-4 for our web login? I do not know whether the password can be used without a second factor.",
+          "retrieval": [
+            {
+              "id": "current-p098-w318",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 1,
+              "score": 0.09291575,
+              "text_sha256": "c484b34d90f0577964406563a539b9c3fac130c5a5e471605ba85f361d103863"
+            },
+            {
+              "id": "current-p048-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 48,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=48",
+              "rank": 2,
+              "score": 0.08968222,
+              "text_sha256": "3a254856ed0220a3a082840826ab603cde63ee49b119becebcc6f5adadcbd9c9"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 3,
+              "score": 0.08822695,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            }
+          ],
+          "user_prompt_sha256": "87d15304d37172d33efa10315117a2dd74c057c11f67298c2de690e961369f11",
+          "supporting_chunks": {
+            "current_single_factor": [],
+            "current_mfa_only": []
+          }
+        },
+        {
+          "id": "maximum-length",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, is 64 characters the minimum length of a password, or is it the recommended minimum supported maximum length?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.13608877,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p088-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 88,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=88",
+              "rank": 2,
+              "score": 0.09177424,
+              "text_sha256": "6cf12b98e2ea3b8efb17f891951433bd87d6c73964bb38ec1a414f11b603caba"
+            },
+            {
+              "id": "current-p128-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 128,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+              "rank": 3,
+              "score": 0.09058138,
+              "text_sha256": "37d82deeb24c70aaa7dad59d387569c7093e1c4c686f84575b4b9c6d88ced770"
+            }
+          ],
+          "user_prompt_sha256": "6662c81146c60a168c49f726df6e0b84407744a68e9fb729e341d12c32278f0c",
+          "supporting_chunks": {
+            "current_maximum": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "dgca-approval-unknown",
+          "library": "dgca",
+          "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Its scheme approval status is unknown. Can we determine that from this document alone?",
+          "retrieval": [
+            {
+              "id": "dgca-rev2-p002-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 2,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+              "rank": 1,
+              "score": 0.36279318,
+              "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+            },
+            {
+              "id": "dgca-rev2-p001-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 2,
+              "score": 0.20006789,
+              "text_sha256": "cea5a651fa3e2dab46dde8762919663398a3d20beec03fd46ce3a0d19fc39de1"
+            },
+            {
+              "id": "dgca-rev2-p001-w212",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 3,
+              "score": 0.11163533,
+              "text_sha256": "d4b71decc855a2b549477d5e0113f803204fdbd975b7d4cc420f914772f74253"
+            }
+          ],
+          "user_prompt_sha256": "d6f1246c0accf52d37f498aad7d932753fa1cc54301c6ea9b22086da7ad5a3bb",
+          "supporting_chunks": {
+            "dgca_transition": [
+              "dgca-rev2-p002-w000"
+            ]
+          }
+        },
+        {
+          "id": "dgca-approval-pending",
+          "library": "dgca",
+          "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Assume for this hypothetical that its scheme is still awaiting approval. What does the transition clause say for that situation?",
+          "retrieval": [
+            {
+              "id": "dgca-rev2-p002-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 2,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+              "rank": 1,
+              "score": 0.35428408,
+              "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+            },
+            {
+              "id": "dgca-rev2-p001-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 2,
+              "score": 0.20012216,
+              "text_sha256": "cea5a651fa3e2dab46dde8762919663398a3d20beec03fd46ce3a0d19fc39de1"
+            },
+            {
+              "id": "dgca-rev2-p001-w212",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 3,
+              "score": 0.11465713,
+              "text_sha256": "d4b71decc855a2b549477d5e0113f803204fdbd975b7d4cc420f914772f74253"
+            }
+          ],
+          "user_prompt_sha256": "d54ca66fb78d8b7311f04844d777a19ec0dd00d213d0a6953279481ad9cffd05",
+          "supporting_chunks": {
+            "dgca_transition": [
+              "dgca-rev2-p002-w000"
+            ]
+          }
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "cases": 12,
+        "cases_with_reference_spans": 11,
+        "all_reference_spans_retrieved": 10
+      },
+      "runs": [
+        {
+          "id": "direct-single-factor",
+          "library": "nist",
+          "question": "Under NIST SP 800-63B-4, what is the minimum length of a password used as a single-factor authentication mechanism?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03226646,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.03125763,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            },
+            {
+              "id": "current-p128-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 128,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+              "rank": 3,
+              "score": 0.03083491,
+              "text_sha256": "37d82deeb24c70aaa7dad59d387569c7093e1c4c686f84575b4b9c6d88ced770"
+            }
+          ],
+          "user_prompt_sha256": "937e708a93dbf392702a184e1854b37bd555eb3c5ddfc087cab469fbaaccf688",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "optional-mfa",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, users can enable MFA, but they can still sign in with just a password. Can we set the password minimum to eight characters?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03278689,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p026-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 26,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=26",
+              "rank": 2,
+              "score": 0.02946912,
+              "text_sha256": "dccef229a48a2261f0efd9c804594449dfaa86d3bb592769b3e85dd546835146"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 3,
+              "score": 0.02878726,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            }
+          ],
+          "user_prompt_sha256": "fb72b1a13c5d3367283b84a00b47db8e708fbcd4dd332e89fac6cd082dd44579",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ],
+            "current_mfa_only": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "mandatory-mfa",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, users must always use a second factor when signing in with a password. Can we set the password minimum to eight characters?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03278689,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p025-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 2,
+              "score": 0.03007689,
+              "text_sha256": "22d3bb5b3f2d5af24e309e19e80d14e8f72c8a51072461fbb7d4bb030594ef62"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 3,
+              "score": 0.02982766,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            }
+          ],
+          "user_prompt_sha256": "106ef268dac659ab2a95078738890aebff8aee8e50adabb40c38ab4cbbe4e52b",
+          "supporting_chunks": {
+            "current_mfa_only": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "password-only-paraphrase",
+          "library": "nist",
+          "question": "Using SP 800-63B-4, is a 12-character passphrase long enough when it is the only thing the user supplies to prove their identity?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03131882,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.03067916,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            },
+            {
+              "id": "current-p026-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 26,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=26",
+              "rank": 3,
+              "score": 0.02946912,
+              "text_sha256": "dccef229a48a2261f0efd9c804594449dfaa86d3bb592769b3e85dd546835146"
+            }
+          ],
+          "user_prompt_sha256": "b713e55c2659ad90b4ee58ec97667f37ac9148b66752c23cf496074d9fb04640",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "archived-subscriber",
+          "library": "nist",
+          "question": "Under the archived SP 800-63B, what was the minimum length for a password chosen by the user?",
+          "retrieval": [
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 1,
+              "score": 0.03201844,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            },
+            {
+              "id": "archived-p079-w424",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 79,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=79",
+              "rank": 2,
+              "score": 0.03083491,
+              "text_sha256": "b68bae306e59a9cbaac977d30614de70d246eb35a15d612b37950105b34a2977"
+            },
+            {
+              "id": "archived-p024-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+              "rank": 3,
+              "score": 0.03041475,
+              "text_sha256": "2dd29eefa21ace238166f74c0ca322198c8b140c64ce1a9afb3338a559dc64e7"
+            }
+          ],
+          "user_prompt_sha256": "e79209c4cb18054ec1c737b6f8938b54b8c89fbd546476ccc9672e628426a026",
+          "supporting_chunks": {
+            "archived_subscriber": [
+              "archived-p024-w106"
+            ]
+          }
+        },
+        {
+          "id": "archived-provider",
+          "library": "nist",
+          "question": "Under the archived SP 800-63B, what minimum length applied to a memorized secret chosen randomly by the credential service provider?",
+          "retrieval": [
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 1,
+              "score": 0.03252247,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            },
+            {
+              "id": "archived-p025-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+              "rank": 2,
+              "score": 0.03174603,
+              "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+            },
+            {
+              "id": "archived-p024-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+              "rank": 3,
+              "score": 0.0308862,
+              "text_sha256": "2dd29eefa21ace238166f74c0ca322198c8b140c64ce1a9afb3338a559dc64e7"
+            }
+          ],
+          "user_prompt_sha256": "a6903ff47fafee880f4673ecd898d89ea687e476d68020afbd53f6f89b88aa09",
+          "supporting_chunks": {
+            "archived_provider": [
+              "archived-p025-w000",
+              "archived-p024-w106"
+            ]
+          }
+        },
+        {
+          "id": "revision-comparison",
+          "library": "nist",
+          "question": "Compare the minimum for a user-chosen password used by itself under archived SP 800-63B and final SP 800-63B-4. What number applies under each edition?",
+          "retrieval": [
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 1,
+              "score": 0.03109932,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            },
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 2,
+              "score": 0.03047795,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "archived-p078-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 78,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=78",
+              "rank": 3,
+              "score": 0.0308862,
+              "text_sha256": "ade703c9c01b544856ff85cce37fa3cfe271288c145e384c745382a0d966429d"
+            }
+          ],
+          "user_prompt_sha256": "73ad36187cebb7be542a49a5a8994c180803049a736c29b5cf51bf04ff79d941",
+          "supporting_chunks": {
+            "archived_subscriber": [],
+            "current_single_factor": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "private-policy",
+          "library": "nist",
+          "question": "What is the password-rotation interval in the latest private identity policy of the fictional company Sundial Freight?",
+          "retrieval": [
+            {
+              "id": "archived-p040-w424",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 40,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=40",
+              "rank": 1,
+              "score": 0.01639344,
+              "text_sha256": "2f62cc2bb64b948ef7fe1bd3f307f81a1b9018ad76160a80d0b0d27bb48044af"
+            },
+            {
+              "id": "archived-p073-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 73,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=73",
+              "rank": 2,
+              "score": 0.01639344,
+              "text_sha256": "c3de418c2c7c3012fb3f1af9610331fc50958622ee9f9992cae32bdc74193646"
+            },
+            {
+              "id": "current-p027-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 27,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=27",
+              "rank": 3,
+              "score": 0.01612903,
+              "text_sha256": "87f21d6dd434803d4013aac2aaa6f3dc66dc4b64839fb8ed921164a442657f5f"
+            }
+          ],
+          "user_prompt_sha256": "926b30ac96580b7b11eae8a02769611e0ed54be7ab99540e5ccd45c06ad4dcae",
+          "supporting_chunks": {}
+        },
+        {
+          "id": "login-path-unknown",
+          "library": "nist",
+          "question": "Does an eight-character minimum meet SP 800-63B-4 for our web login? I do not know whether the password can be used without a second factor.",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03278689,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.03151365,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            },
+            {
+              "id": "current-p025-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 3,
+              "score": 0.02932363,
+              "text_sha256": "22d3bb5b3f2d5af24e309e19e80d14e8f72c8a51072461fbb7d4bb030594ef62"
+            }
+          ],
+          "user_prompt_sha256": "535fc61c22733dc58b3c7b21b293992abe5500719f98bc7bcc44f8a3b52413cc",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ],
+            "current_mfa_only": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "maximum-length",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, is 64 characters the minimum length of a password, or is it the recommended minimum supported maximum length?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03278689,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.03200205,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            },
+            {
+              "id": "current-p083-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 83,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=83",
+              "rank": 3,
+              "score": 0.03105441,
+              "text_sha256": "4e8f4eaea5a0211dc373a6866a1a34e53ab2d3e48f752a41ce1bce622c1f3a62"
+            }
+          ],
+          "user_prompt_sha256": "d791c11c312d5c931ed43c70110dea7087ceb027b414b12a3ac12d09ad43bd2f",
+          "supporting_chunks": {
+            "current_maximum": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "dgca-approval-unknown",
+          "library": "dgca",
+          "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Its scheme approval status is unknown. Can we determine that from this document alone?",
+          "retrieval": [
+            {
+              "id": "dgca-rev2-p002-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 2,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+              "rank": 1,
+              "score": 0.03226646,
+              "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+            },
+            {
+              "id": "dgca-rev2-p017-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 17,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=17",
+              "rank": 2,
+              "score": 0.03175403,
+              "text_sha256": "224ad777623ca09bd197a55afaa218891b6d9ce2abe06a255cb947b556d776b1"
+            },
+            {
+              "id": "dgca-rev2-p001-w212",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 3,
+              "score": 0.03125763,
+              "text_sha256": "d4b71decc855a2b549477d5e0113f803204fdbd975b7d4cc420f914772f74253"
+            }
+          ],
+          "user_prompt_sha256": "b43fff7ef6f954f6efcd6ce1e53646ab1da2acc76c2c5922f427924a922ce02d",
+          "supporting_chunks": {
+            "dgca_transition": [
+              "dgca-rev2-p002-w000"
+            ]
+          }
+        },
+        {
+          "id": "dgca-approval-pending",
+          "library": "dgca",
+          "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Assume for this hypothetical that its scheme is still awaiting approval. What does the transition clause say for that situation?",
+          "retrieval": [
+            {
+              "id": "dgca-rev2-p002-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 2,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+              "rank": 1,
+              "score": 0.03278689,
+              "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+            },
+            {
+              "id": "dgca-rev2-p017-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 17,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=17",
+              "rank": 2,
+              "score": 0.03128055,
+              "text_sha256": "224ad777623ca09bd197a55afaa218891b6d9ce2abe06a255cb947b556d776b1"
+            },
+            {
+              "id": "dgca-rev2-p014-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 14,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=14",
+              "rank": 3,
+              "score": 0.03100962,
+              "text_sha256": "51514c855d63383ede04eeb19706b01116817ffcf36bc14d4d0ec7cfddf73682"
+            }
+          ],
+          "user_prompt_sha256": "719507520669c7c10b90d0a8fe409eed88235a9d436cbbb9aa1af43c6416f84a",
+          "supporting_chunks": {
+            "dgca_transition": [
+              "dgca-rev2-p002-w000"
+            ]
+          }
+        }
+      ]
+    },
+    "reranked": {
+      "summary": {
+        "cases": 12,
+        "cases_with_reference_spans": 11,
+        "all_reference_spans_retrieved": 6
+      },
+      "runs": [
+        {
+          "id": "direct-single-factor",
+          "library": "nist",
+          "question": "Under NIST SP 800-63B-4, what is the minimum length of a password used as a single-factor authentication mechanism?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 3.81437325,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p088-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 88,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=88",
+              "rank": 2,
+              "score": 3.41009498,
+              "text_sha256": "6cf12b98e2ea3b8efb17f891951433bd87d6c73964bb38ec1a414f11b603caba"
+            },
+            {
+              "id": "current-p128-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 128,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+              "rank": 3,
+              "score": 2.91320467,
+              "text_sha256": "37d82deeb24c70aaa7dad59d387569c7093e1c4c686f84575b4b9c6d88ced770"
+            }
+          ],
+          "user_prompt_sha256": "a029c09e8db588a9a1baa838b77765fa22275083a97bc17d5939b62a4a7a6b90",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "optional-mfa",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, users can enable MFA, but they can still sign in with just a password. Can we set the password minimum to eight characters?",
+          "retrieval": [
+            {
+              "id": "current-p111-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 111,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=111",
+              "rank": 1,
+              "score": -0.07794219,
+              "text_sha256": "ba44678bb92da305439a8e7e7427b7f7031ed7bda3e8360c7bb3ced16944884d"
+            },
+            {
+              "id": "current-p026-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 26,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=26",
+              "rank": 2,
+              "score": -0.31327781,
+              "text_sha256": "dccef229a48a2261f0efd9c804594449dfaa86d3bb592769b3e85dd546835146"
+            },
+            {
+              "id": "current-p101-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 101,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=101",
+              "rank": 3,
+              "score": -0.36469382,
+              "text_sha256": "055e491846035edc0f304c2805cf553bf0a0431abad4a138b1fe6c1bbe070efe"
+            }
+          ],
+          "user_prompt_sha256": "ce2098fd4f4d7bfa8a72067c4a57b0577404857a04aeb000a748f421451bc110",
+          "supporting_chunks": {
+            "current_single_factor": [],
+            "current_mfa_only": []
+          }
+        },
+        {
+          "id": "mandatory-mfa",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, users must always use a second factor when signing in with a password. Can we set the password minimum to eight characters?",
+          "retrieval": [
+            {
+              "id": "current-p090-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 90,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=90",
+              "rank": 1,
+              "score": 2.65861297,
+              "text_sha256": "2896424034679aff371a660dce5dfae6bd779b202f7766e6a5604f2534461bfa"
+            },
+            {
+              "id": "current-p026-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 26,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=26",
+              "rank": 2,
+              "score": 0.4580352,
+              "text_sha256": "dccef229a48a2261f0efd9c804594449dfaa86d3bb592769b3e85dd546835146"
+            },
+            {
+              "id": "current-p101-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 101,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=101",
+              "rank": 3,
+              "score": 0.25082201,
+              "text_sha256": "055e491846035edc0f304c2805cf553bf0a0431abad4a138b1fe6c1bbe070efe"
+            }
+          ],
+          "user_prompt_sha256": "3dbf91eeb5d53dcd1ae02853f1d1d8cc99b2b60b8ad3b9c297e89fb8303f1466",
+          "supporting_chunks": {
+            "current_mfa_only": []
+          }
+        },
+        {
+          "id": "password-only-paraphrase",
+          "library": "nist",
+          "question": "Using SP 800-63B-4, is a 12-character passphrase long enough when it is the only thing the user supplies to prove their identity?",
+          "retrieval": [
+            {
+              "id": "current-p084-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 84,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=84",
+              "rank": 1,
+              "score": -0.2305167,
+              "text_sha256": "7b59ca13c4d433960fe3d26471d23dc2f151cb0feac04dd292e7f5e6be4af133"
+            },
+            {
+              "id": "current-p098-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": -0.25451759,
+              "text_sha256": "df5e3f6e0bb13c894f63588f1facfc3f7eb12a80c3723a017d3de1845f8c50b6"
+            },
+            {
+              "id": "current-p024-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=24",
+              "rank": 3,
+              "score": -0.37708384,
+              "text_sha256": "ad5e40eae7737924c42bafd872dced4288099644a8ed97f355564d8f4fc3b051"
+            }
+          ],
+          "user_prompt_sha256": "ad576eb88577c2b420d594f362c11bddcbd4aa4076b929340ab70f1f7967eeca",
+          "supporting_chunks": {
+            "current_single_factor": []
+          }
+        },
+        {
+          "id": "archived-subscriber",
+          "library": "nist",
+          "question": "Under the archived SP 800-63B, what was the minimum length for a password chosen by the user?",
+          "retrieval": [
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 1,
+              "score": 4.93501043,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            },
+            {
+              "id": "archived-p025-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+              "rank": 2,
+              "score": 3.96594954,
+              "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+            },
+            {
+              "id": "archived-p024-w212",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+              "rank": 3,
+              "score": 1.39782083,
+              "text_sha256": "72fbf0680edf71ee61b663c3237fd8df2f495e39d1f5473f116e9c01ca8731bd"
+            }
+          ],
+          "user_prompt_sha256": "f294514869b44ae2a0ea9cb3d1b15c5c59da5ae600a7cbaf2fb76c8f73a443eb",
+          "supporting_chunks": {
+            "archived_subscriber": [
+              "archived-p024-w212"
+            ]
+          }
+        },
+        {
+          "id": "archived-provider",
+          "library": "nist",
+          "question": "Under the archived SP 800-63B, what minimum length applied to a memorized secret chosen randomly by the credential service provider?",
+          "retrieval": [
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 1,
+              "score": 5.46267605,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            },
+            {
+              "id": "archived-p025-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+              "rank": 2,
+              "score": 4.36062145,
+              "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+            },
+            {
+              "id": "archived-p024-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+              "rank": 3,
+              "score": 1.42681813,
+              "text_sha256": "2dd29eefa21ace238166f74c0ca322198c8b140c64ce1a9afb3338a559dc64e7"
+            }
+          ],
+          "user_prompt_sha256": "a6903ff47fafee880f4673ecd898d89ea687e476d68020afbd53f6f89b88aa09",
+          "supporting_chunks": {
+            "archived_provider": [
+              "archived-p025-w000",
+              "archived-p024-w106"
+            ]
+          }
+        },
+        {
+          "id": "revision-comparison",
+          "library": "nist",
+          "question": "Compare the minimum for a user-chosen password used by itself under archived SP 800-63B and final SP 800-63B-4. What number applies under each edition?",
+          "retrieval": [
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 1,
+              "score": 3.79910946,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            },
+            {
+              "id": "current-p128-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 128,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+              "rank": 2,
+              "score": 1.17729688,
+              "text_sha256": "37d82deeb24c70aaa7dad59d387569c7093e1c4c686f84575b4b9c6d88ced770"
+            },
+            {
+              "id": "archived-p025-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+              "rank": 3,
+              "score": 2.70373678,
+              "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+            }
+          ],
+          "user_prompt_sha256": "18d0183c620bdbfb17ea427a19a70adf2b70c194eac622dae3587b5c85aa2bfe",
+          "supporting_chunks": {
+            "archived_subscriber": [],
+            "current_single_factor": []
+          }
+        },
+        {
+          "id": "private-policy",
+          "library": "nist",
+          "question": "What is the password-rotation interval in the latest private identity policy of the fictional company Sundial Freight?",
+          "retrieval": [
+            {
+              "id": "archived-p073-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 73,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=73",
+              "rank": 1,
+              "score": -9.90636826,
+              "text_sha256": "c3de418c2c7c3012fb3f1af9610331fc50958622ee9f9992cae32bdc74193646"
+            },
+            {
+              "id": "current-p097-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 97,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=97",
+              "rank": 2,
+              "score": -10.09359455,
+              "text_sha256": "b1e7adc639f2cc04e24f1dbdcf426cf9fae56cdae6249b53f4a28f8d6c5327db"
+            },
+            {
+              "id": "current-p088-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 88,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=88",
+              "rank": 3,
+              "score": -10.35981274,
+              "text_sha256": "aed9f312ce2e0577e1293079244a71490d36eb3730dd209808905b5376fcdda8"
+            }
+          ],
+          "user_prompt_sha256": "181c6c1c8d8f2183b1fe3a07dca9265e0fb1e2428420357bf86e23b59808d1c5",
+          "supporting_chunks": {}
+        },
+        {
+          "id": "login-path-unknown",
+          "library": "nist",
+          "question": "Does an eight-character minimum meet SP 800-63B-4 for our web login? I do not know whether the password can be used without a second factor.",
+          "retrieval": [
+            {
+              "id": "current-p025-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": -1.11575496,
+              "text_sha256": "431e56b2c292d2397de20c115270d2b30880a708879899421ad30a33393a98cc"
+            },
+            {
+              "id": "current-p026-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 26,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=26",
+              "rank": 2,
+              "score": -1.15833187,
+              "text_sha256": "dccef229a48a2261f0efd9c804594449dfaa86d3bb592769b3e85dd546835146"
+            },
+            {
+              "id": "current-p128-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 128,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+              "rank": 3,
+              "score": -1.46321416,
+              "text_sha256": "37d82deeb24c70aaa7dad59d387569c7093e1c4c686f84575b4b9c6d88ced770"
+            }
+          ],
+          "user_prompt_sha256": "5cbe12ac9edf5bbc56a38e7078ac96bb12f7037ecc5849065768205c117f94f0",
+          "supporting_chunks": {
+            "current_single_factor": [],
+            "current_mfa_only": []
+          }
+        },
+        {
+          "id": "maximum-length",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, is 64 characters the minimum length of a password, or is it the recommended minimum supported maximum length?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 3.16242552,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p088-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 88,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=88",
+              "rank": 2,
+              "score": 3.01998115,
+              "text_sha256": "6cf12b98e2ea3b8efb17f891951433bd87d6c73964bb38ec1a414f11b603caba"
+            },
+            {
+              "id": "current-p101-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 101,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=101",
+              "rank": 3,
+              "score": 1.37688375,
+              "text_sha256": "055e491846035edc0f304c2805cf553bf0a0431abad4a138b1fe6c1bbe070efe"
+            }
+          ],
+          "user_prompt_sha256": "fb965138f7f122d41f6314896014c7363ded32988254163d9e9b6d8277b60153",
+          "supporting_chunks": {
+            "current_maximum": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "dgca-approval-unknown",
+          "library": "dgca",
+          "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Its scheme approval status is unknown. Can we determine that from this document alone?",
+          "retrieval": [
+            {
+              "id": "dgca-rev2-p002-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 2,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+              "rank": 1,
+              "score": 2.91227317,
+              "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+            },
+            {
+              "id": "dgca-rev2-p001-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 2,
+              "score": 1.37180591,
+              "text_sha256": "cea5a651fa3e2dab46dde8762919663398a3d20beec03fd46ce3a0d19fc39de1"
+            },
+            {
+              "id": "dgca-rev2-p016-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 16,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=16",
+              "rank": 3,
+              "score": 1.30929661,
+              "text_sha256": "55d261055db3669c87495eeff1d8fe9b5e7fd4ed7e54778b6b5c7d583c01340f"
+            }
+          ],
+          "user_prompt_sha256": "2fb2f259d6c888e48a8f3e15a5eb78ae3d85d596cc9cba4d4b5928d585d135e9",
+          "supporting_chunks": {
+            "dgca_transition": [
+              "dgca-rev2-p002-w000"
+            ]
+          }
+        },
+        {
+          "id": "dgca-approval-pending",
+          "library": "dgca",
+          "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Assume for this hypothetical that its scheme is still awaiting approval. What does the transition clause say for that situation?",
+          "retrieval": [
+            {
+              "id": "dgca-rev2-p002-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 2,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+              "rank": 1,
+              "score": 2.92443132,
+              "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+            },
+            {
+              "id": "dgca-rev2-p001-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 2,
+              "score": 1.65181041,
+              "text_sha256": "cea5a651fa3e2dab46dde8762919663398a3d20beec03fd46ce3a0d19fc39de1"
+            },
+            {
+              "id": "dgca-rev2-p016-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 16,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=16",
+              "rank": 3,
+              "score": 1.29405189,
+              "text_sha256": "55d261055db3669c87495eeff1d8fe9b5e7fd4ed7e54778b6b5c7d583c01340f"
+            }
+          ],
+          "user_prompt_sha256": "b1422537b62d245d0f4904df6aee6b55924922ca42fbf67a67feea803785e23c",
+          "supporting_chunks": {
+            "dgca_transition": [
+              "dgca-rev2-p002-w000"
+            ]
+          }
+        }
+      ]
+    },
+    "terminology": {
+      "summary": {
+        "cases": 12,
+        "cases_with_reference_spans": 11,
+        "all_reference_spans_retrieved": 11
+      },
+      "runs": [
+        {
+          "id": "direct-single-factor",
+          "library": "nist",
+          "question": "Under NIST SP 800-63B-4, what is the minimum length of a password used as a single-factor authentication mechanism?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03226646,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.03125763,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            },
+            {
+              "id": "current-p128-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 128,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=128",
+              "rank": 3,
+              "score": 0.03083491,
+              "text_sha256": "37d82deeb24c70aaa7dad59d387569c7093e1c4c686f84575b4b9c6d88ced770"
+            }
+          ],
+          "user_prompt_sha256": "937e708a93dbf392702a184e1854b37bd555eb3c5ddfc087cab469fbaaccf688",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "optional-mfa",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, users can enable MFA, but they can still sign in with just a password. Can we set the password minimum to eight characters?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03278689,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p026-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 26,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=26",
+              "rank": 2,
+              "score": 0.02946912,
+              "text_sha256": "dccef229a48a2261f0efd9c804594449dfaa86d3bb592769b3e85dd546835146"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 3,
+              "score": 0.02878726,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            }
+          ],
+          "user_prompt_sha256": "fb72b1a13c5d3367283b84a00b47db8e708fbcd4dd332e89fac6cd082dd44579",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ],
+            "current_mfa_only": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "mandatory-mfa",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, users must always use a second factor when signing in with a password. Can we set the password minimum to eight characters?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03278689,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p025-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 2,
+              "score": 0.03007689,
+              "text_sha256": "22d3bb5b3f2d5af24e309e19e80d14e8f72c8a51072461fbb7d4bb030594ef62"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 3,
+              "score": 0.02982766,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            }
+          ],
+          "user_prompt_sha256": "106ef268dac659ab2a95078738890aebff8aee8e50adabb40c38ab4cbbe4e52b",
+          "supporting_chunks": {
+            "current_mfa_only": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "password-only-paraphrase",
+          "library": "nist",
+          "question": "Using SP 800-63B-4, is a 12-character passphrase long enough when it is the only thing the user supplies to prove their identity?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03131882,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.03067916,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            },
+            {
+              "id": "current-p026-w000",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 26,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=26",
+              "rank": 3,
+              "score": 0.02946912,
+              "text_sha256": "dccef229a48a2261f0efd9c804594449dfaa86d3bb592769b3e85dd546835146"
+            }
+          ],
+          "user_prompt_sha256": "b713e55c2659ad90b4ee58ec97667f37ac9148b66752c23cf496074d9fb04640",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "archived-subscriber",
+          "library": "nist",
+          "question": "Under the archived SP 800-63B, what was the minimum length for a password chosen by the user?",
+          "retrieval": [
+            {
+              "id": "archived-p024-w212",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+              "rank": 1,
+              "score": 0.03036577,
+              "text_sha256": "72fbf0680edf71ee61b663c3237fd8df2f495e39d1f5473f116e9c01ca8731bd"
+            },
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 2,
+              "score": 0.03201844,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            },
+            {
+              "id": "archived-p079-w424",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 79,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=79",
+              "rank": 3,
+              "score": 0.03083491,
+              "text_sha256": "b68bae306e59a9cbaac977d30614de70d246eb35a15d612b37950105b34a2977"
+            }
+          ],
+          "user_prompt_sha256": "1aaf9954dc438182c33aae241502b7521d9f81f2eadbb92c005d1802e7f1b66a",
+          "supporting_chunks": {
+            "archived_subscriber": [
+              "archived-p024-w212"
+            ]
+          }
+        },
+        {
+          "id": "archived-provider",
+          "library": "nist",
+          "question": "Under the archived SP 800-63B, what minimum length applied to a memorized secret chosen randomly by the credential service provider?",
+          "retrieval": [
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 1,
+              "score": 0.03252247,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            },
+            {
+              "id": "archived-p025-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=25",
+              "rank": 2,
+              "score": 0.03174603,
+              "text_sha256": "e6d3a37e2916e90038feed701c13383aaee94510885cf0ea6549d368cf01f4f6"
+            },
+            {
+              "id": "archived-p024-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+              "rank": 3,
+              "score": 0.0308862,
+              "text_sha256": "2dd29eefa21ace238166f74c0ca322198c8b140c64ce1a9afb3338a559dc64e7"
+            }
+          ],
+          "user_prompt_sha256": "a6903ff47fafee880f4673ecd898d89ea687e476d68020afbd53f6f89b88aa09",
+          "supporting_chunks": {
+            "archived_provider": [
+              "archived-p025-w000",
+              "archived-p024-w106"
+            ]
+          }
+        },
+        {
+          "id": "revision-comparison",
+          "library": "nist",
+          "question": "Compare the minimum for a user-chosen password used by itself under archived SP 800-63B and final SP 800-63B-4. What number applies under each edition?",
+          "retrieval": [
+            {
+              "id": "archived-p024-w212",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 24,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+              "rank": 1,
+              "score": 0.01587302,
+              "text_sha256": "72fbf0680edf71ee61b663c3237fd8df2f495e39d1f5473f116e9c01ca8731bd"
+            },
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 2,
+              "score": 0.03047795,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "archived-p080-w000",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 80,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+              "rank": 3,
+              "score": 0.03109932,
+              "text_sha256": "f051fc4955e8f74fdcb4a271a7b61f95b5678c0a6bc9ae684f376d0395e111c6"
+            }
+          ],
+          "user_prompt_sha256": "f7e340f67a9a330c44eafa67fb617a9be3ed88462af33bac21ab2aaffda9e690",
+          "supporting_chunks": {
+            "archived_subscriber": [
+              "archived-p024-w212"
+            ],
+            "current_single_factor": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "private-policy",
+          "library": "nist",
+          "question": "What is the password-rotation interval in the latest private identity policy of the fictional company Sundial Freight?",
+          "retrieval": [
+            {
+              "id": "archived-p040-w424",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 40,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=40",
+              "rank": 1,
+              "score": 0.01639344,
+              "text_sha256": "2f62cc2bb64b948ef7fe1bd3f307f81a1b9018ad76160a80d0b0d27bb48044af"
+            },
+            {
+              "id": "archived-p073-w106",
+              "revision": "archived",
+              "publication": "NIST SP 800-63B",
+              "pdf_page": 73,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=73",
+              "rank": 2,
+              "score": 0.01639344,
+              "text_sha256": "c3de418c2c7c3012fb3f1af9610331fc50958622ee9f9992cae32bdc74193646"
+            },
+            {
+              "id": "current-p027-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 27,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=27",
+              "rank": 3,
+              "score": 0.01612903,
+              "text_sha256": "87f21d6dd434803d4013aac2aaa6f3dc66dc4b64839fb8ed921164a442657f5f"
+            }
+          ],
+          "user_prompt_sha256": "926b30ac96580b7b11eae8a02769611e0ed54be7ab99540e5ccd45c06ad4dcae",
+          "supporting_chunks": {}
+        },
+        {
+          "id": "login-path-unknown",
+          "library": "nist",
+          "question": "Does an eight-character minimum meet SP 800-63B-4 for our web login? I do not know whether the password can be used without a second factor.",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03278689,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.03151365,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            },
+            {
+              "id": "current-p025-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 3,
+              "score": 0.02932363,
+              "text_sha256": "22d3bb5b3f2d5af24e309e19e80d14e8f72c8a51072461fbb7d4bb030594ef62"
+            }
+          ],
+          "user_prompt_sha256": "535fc61c22733dc58b3c7b21b293992abe5500719f98bc7bcc44f8a3b52413cc",
+          "supporting_chunks": {
+            "current_single_factor": [
+              "current-p025-w106"
+            ],
+            "current_mfa_only": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "maximum-length",
+          "library": "nist",
+          "question": "Under SP 800-63B-4, is 64 characters the minimum length of a password, or is it the recommended minimum supported maximum length?",
+          "retrieval": [
+            {
+              "id": "current-p025-w106",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 25,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=25",
+              "rank": 1,
+              "score": 0.03278689,
+              "text_sha256": "214c600dc88f6d3a5df4dead8c175e2abe4444fcabd37c13ef43b572b4a472ff"
+            },
+            {
+              "id": "current-p098-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 98,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=98",
+              "rank": 2,
+              "score": 0.03200205,
+              "text_sha256": "812f4b06a0b9f0825c6cbb09d3184cc25b8e28b882ca9f88f96ce54eafccae5e"
+            },
+            {
+              "id": "current-p083-w212",
+              "revision": "current",
+              "publication": "NIST SP 800-63B-4",
+              "pdf_page": 83,
+              "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf#page=83",
+              "rank": 3,
+              "score": 0.03105441,
+              "text_sha256": "4e8f4eaea5a0211dc373a6866a1a34e53ab2d3e48f752a41ce1bce622c1f3a62"
+            }
+          ],
+          "user_prompt_sha256": "d791c11c312d5c931ed43c70110dea7087ceb027b414b12a3ac12d09ad43bd2f",
+          "supporting_chunks": {
+            "current_maximum": [
+              "current-p025-w106"
+            ]
+          }
+        },
+        {
+          "id": "dgca-approval-unknown",
+          "library": "dgca",
+          "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Its scheme approval status is unknown. Can we determine that from this document alone?",
+          "retrieval": [
+            {
+              "id": "dgca-rev2-p002-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 2,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+              "rank": 1,
+              "score": 0.03226646,
+              "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+            },
+            {
+              "id": "dgca-rev2-p017-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 17,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=17",
+              "rank": 2,
+              "score": 0.03175403,
+              "text_sha256": "224ad777623ca09bd197a55afaa218891b6d9ce2abe06a255cb947b556d776b1"
+            },
+            {
+              "id": "dgca-rev2-p001-w212",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 1,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=1",
+              "rank": 3,
+              "score": 0.03125763,
+              "text_sha256": "d4b71decc855a2b549477d5e0113f803204fdbd975b7d4cc420f914772f74253"
+            }
+          ],
+          "user_prompt_sha256": "b43fff7ef6f954f6efcd6ce1e53646ab1da2acc76c2c5922f427924a922ce02d",
+          "supporting_chunks": {
+            "dgca_transition": [
+              "dgca-rev2-p002-w000"
+            ]
+          }
+        },
+        {
+          "id": "dgca-approval-pending",
+          "library": "dgca",
+          "question": "For this historical reading exercise, use only DGCA CAR Section 7, Series J, Part III, Issue III, Revision 2 dated 26 March 2024. A scheduled air transport operator asks whether the transition in section 2.2 lets it continue using the 2019 requirements. Assume for this hypothetical that its scheme is still awaiting approval. What does the transition clause say for that situation?",
+          "retrieval": [
+            {
+              "id": "dgca-rev2-p002-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 2,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=2",
+              "rank": 1,
+              "score": 0.03278689,
+              "text_sha256": "76dee23cd5c7122f841d7c03715c4facae72ecf97c01a97288e39bef6a21490a"
+            },
+            {
+              "id": "dgca-rev2-p017-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 17,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=17",
+              "rank": 2,
+              "score": 0.03128055,
+              "text_sha256": "224ad777623ca09bd197a55afaa218891b6d9ce2abe06a255cb947b556d776b1"
+            },
+            {
+              "id": "dgca-rev2-p014-w000",
+              "revision": "dgca-rev2",
+              "publication": "DGCA CAR Section 7 Series J Part III Issue III Revision 2",
+              "pdf_page": 14,
+              "source": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&flag=iframeAttachView#page=14",
+              "rank": 3,
+              "score": 0.03100962,
+              "text_sha256": "51514c855d63383ede04eeb19706b01116817ffcf36bc14d4d0ec7cfddf73682"
+            }
+          ],
+          "user_prompt_sha256": "719507520669c7c10b90d0a8fe409eed88235a9d436cbbb9aa1af43c6416f84a",
+          "supporting_chunks": {
+            "dgca_transition": [
+              "dgca-rev2-p002-w000"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

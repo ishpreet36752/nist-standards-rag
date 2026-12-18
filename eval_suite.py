@@ -173,7 +173,7 @@ def supporting_chunks(span, evidence):
             and any(anchor in hit["text"] for anchor in span["anchors"])]
 
 
-def run_suite(args):
+def run_suite(args, *, select_evidence=None, retrieval_method=None):
     fixture = read_fixture()
     method = {
         "model": args.model, "temperature": 0, "seed": 42, "max_tokens": MAX_TOKENS,
@@ -183,6 +183,8 @@ def run_suite(args):
         "checked_response_format": RESPONSE_FORMAT, "fixture_sha256": digest(FIXTURE.read_text(encoding="utf-8")),
         "retrieve_only": args.retrieve_only,
     }
+    if retrieval_method is not None:
+        method["retrieval_strategy"] = retrieval_method
     replay = None
     if args.replay_model_arms:
         replay = json.loads(args.replay_model_arms.read_text(encoding="utf-8"))
@@ -199,8 +201,11 @@ def run_suite(args):
             chunks, pages, manifest = load_corpus(LIBRARIES[library])
             corpora[library] = (chunks, pages, build_index(chunks), manifest)
         chunks, pages, index, _ = corpora[library]
-        ranked = rank_chunks(case["question"], chunks, index)
-        evidence = [hit for hit in ranked if hit["score"] > 0][:TOP_K]
+        if select_evidence is None:
+            ranked = rank_chunks(case["question"], chunks, index)
+            evidence = [hit for hit in ranked if hit["score"] > 0][:TOP_K]
+        else:
+            evidence = select_evidence(case["question"], library, chunks, index)
         span_hits = {}
         for name in case["spans"]:
             span = fixture["spans"][name]

@@ -1,5 +1,7 @@
 # Applicability evaluation
 
+[Follow-up revision-aware retrieval evaluation](HYBRID.md)
+
 The three-way rerun uses the same twelve questions and the same ranked evidence for each answer path. The baseline and citation-checked runs use the original Qwen model, decoding settings, and prompts. The third path applies an audited clause when that exact clause appears in a retrieved chunk from the named revision and page. It uses the citation-checked answer as its fallback when its rule is outside scope or the required passage is missing. The rule code reads the question and retrieved passages. The fixture judgments and span labels stay outside the answer paths. [Three-way run record](applicability-results.json) · [Case fixtures](cases.json) · [First evaluation and grading rubric](RESULTS.md)
 
 ## Three-way comparison

@@ -57,6 +57,22 @@ The checked path validates quote text and the explicitly requested edition. The 
 
 By default, `eval_suite.py` runs all three paths. `--replay-model-arms <run-file>` can combine a separately captured baseline and checked run with the applicability path after verifying the fixture, settings, ranked evidence, and publication hashes.
 
+## Revision-aware retrieval comparison
+
+The hybrid experiment keeps the twelve cases, three-chunk budget, answer prompts, and applicability rules fixed. It compares the original TF-IDF search, edition-scoped TF-IDF, scoped TF-IDF plus dense MiniLM retrieval with reciprocal rank fusion, cross-encoder reranking, and terminology reranking for archived subscriber-chosen minimum-length questions. For a named edition comparison, each requested edition gets a context slot before the remaining slot is filled.
+
+On an x86-64 CPU with AVX2, install the optional retrieval dependencies and fetch the pinned ONNX models. The first run embeds the corpus locally. Run the final command with the same llama.cpp server used above.
+
+```text
+python -m pip install -r requirements-hybrid.txt
+python eval_suite.py --fetch-dgca
+python hybrid_eval.py --fetch-models
+python hybrid_eval.py --compare-retrieval --output .runtime/local-hybrid-retrieval.json
+python hybrid_eval.py --variant terminology --output .runtime/local-hybrid-answers.json
+```
+
+[Retrieval results and end-to-end comparison](eval/HYBRID.md) · [Embedding model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) · [Cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a)
+
 ## Sources
 
 - Archived NIST SP 800-63B, §5.1.1.1 and §5.1.1.2, PDF page 24. [Publication record](https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final) · [Source page](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24)
