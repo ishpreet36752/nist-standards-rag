@@ -1,4 +1,4 @@
-"""Apply two audited clauses when their authoritative text is in the retrieved context."""
+"""Apply audited clauses when their authoritative text is in the retrieved context."""
 
 from dataclasses import dataclass
 import re
@@ -12,6 +12,22 @@ MFA_RULE = re.compile(
     r"Verifiers and CSPs MAY allow passwords that are only used as part of multi-factor "
     r"authentication processes to be shorter but SHALL require them to be a minimum of "
     r"(?P<minimum>eight|\d+) characters in length\."
+)
+ARCHIVED_VERIFIER_RULE = re.compile(
+    r"Verifiers SHALL require subscriber-chosen memorized secrets to be at least "
+    r"(?P<minimum>\d+) characters in length\."
+)
+ARCHIVED_AUTHENTICATOR_RULE = re.compile(
+    r"Memorized secrets SHALL be at least (?P<minimum>\d+) characters in length if chosen by the subscriber\."
+)
+SUBSCRIBER_CHOICE = re.compile(
+    r"\b(?:user[- ]chosen|subscriber[- ]chosen|chosen by (?:the )?(?:user|subscriber))\b"
+)
+OTHER_SECRET_ORIGIN = re.compile(
+    r"\b(?:randomly (?:chosen|generated|assigned)|(?:chosen|generated|assigned) randomly|"
+    r"(?:csp|provider|verifier)[- ](?:chosen|generated|assigned)|"
+    r"(?:chosen|generated|assigned) by (?:the )?(?:csp|provider|verifier|credential service provider)|"
+    r"(?:not|never) (?:user[- ]chosen|subscriber[- ]chosen|chosen by (?:the )?(?:user|subscriber)))\b"
 )
 TRANSITION_RULE = re.compile(
     r"\b2\.2 All operators engaged in scheduled air transport operations may continue to operate "
@@ -115,6 +131,31 @@ def password_decision(text, evidence):
     return RuleDecision("nist_password_length", facts, "answered", answer, [selected[1]])
 
 
+def archived_password_decision(evidence, *, compare):
+    archive = clause_in_context(evidence, "archived", 24, ARCHIVED_VERIFIER_RULE)
+    if archive is None:
+        archive = clause_in_context(evidence, "archived", 24, ARCHIVED_AUTHENTICATOR_RULE)
+    facts = {"password_choice": "subscriber"}
+    rule = "nist_archived_subscriber_minimum"
+    final = None
+    if compare:
+        rule = "nist_password_minimum_comparison"
+        facts["password_path"] = "password_only_possible"
+        final = clause_in_context(evidence, "current", 25, SINGLE_RULE)
+    if archive is None or (compare and final is None):
+        return RuleDecision(rule, facts, "insufficient_evidence", "A required minimum-length clause is missing.", [])
+
+    # The number and its citation come from the same matched sentence for each edition.
+    minimum = numeric(archive[0]["minimum"])
+    answer = f"Archived NIST SP 800-63B requires at least {minimum} characters for a subscriber-chosen password."
+    citations = [archive[1]]
+    if final is not None:
+        final_minimum = numeric(final[0]["minimum"])
+        answer += f" Final NIST SP 800-63B-4 requires at least {final_minimum} characters for password-only sign-in."
+        citations.append(final[1])
+    return RuleDecision(rule, facts, "answered", answer, citations)
+
+
 def approval_decision(text, evidence):
     clause = clause_in_context(evidence, "dgca-rev2", 2, TRANSITION_RULE)
     if clause is None:
@@ -144,11 +185,16 @@ def approval_decision(text, evidence):
 
 def decide_applicability(question, library, evidence, requested_editions):
     text = normalize_question(question)
-    if (library == "nist" and requested_editions == {"current"}
-            and re.search(r"\b(?:password|passphrase)s?\b", text)
-            and re.search(r"\b(?:minimum|long enough|characters? (?:enough|permitted|sufficient)|at least)\b", text)
-            and "maximum" not in text):
-        return password_decision(text, evidence)
+    if (library == "nist" and "maximum" not in text
+            and re.search(r"\b(?:minimum|long enough|characters? (?:enough|permitted|sufficient)|at least)\b", text)):
+        if requested_editions == {"current"} and re.search(r"\b(?:password|passphrase)s?\b", text):
+            return password_decision(text, evidence)
+        if (re.search(r"\b(?:passwords?|passphrases?|memorized secrets?)\b", text)
+                and SUBSCRIBER_CHOICE.search(text) and not OTHER_SECRET_ORIGIN.search(text) and not UNCERTAIN.search(text)):
+            if requested_editions == {"archived"}:
+                return archived_password_decision(evidence, compare=False)
+            if requested_editions == {"archived", "current"} and password_path(text) == "password_only_possible":
+                return archived_password_decision(evidence, compare=True)
     if (library == "dgca" and set(DGCA_REVISION.findall(text)) == {"2"}
             and re.search(r"(?:\bsection\s+|§\s*)2\.2\b", text) and "scheme" in text):
         return approval_decision(text, evidence)

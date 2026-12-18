@@ -53,6 +53,59 @@ class PasswordApplicabilityTests(unittest.TestCase):
         self.assertEqual(self.answer(question.replace("63B-4", "63B"))["origin"], "citation_checked")
 
 
+class EditionCitationTests(unittest.TestCase):
+    comparison = "How does the minimum for a user-chosen password used alone compare under SP 800-63B and SP 800-63B-4?"
+
+    @classmethod
+    def setUpClass(cls):
+        chunks, _, _ = load_corpus()
+        records = {chunk.id: chunk.record() for chunk in chunks}
+        cls.verifier = records["archived-p024-w212"]
+        cls.authenticator = records["archived-p024-w106"]
+        cls.final = records["current-p025-w106"]
+
+    def answer(self, question, evidence):
+        return applicability_answer(question, "nist", evidence, FALLBACK)
+
+    def test_archived_subscriber_claim_has_a_source_even_if_the_model_omitted_it(self):
+        result = self.answer("What minimum applies to a subscriber-chosen memorized secret under SP 800-63B?",
+                             [self.authenticator, self.verifier])
+        self.assertEqual(result["status"], "answered")
+        self.assertIn("8 characters", result["answer"])
+        self.assertEqual(result["citations"][0]["id"], self.verifier["id"])
+        self.assertIn("subscriber-chosen memorized secrets", result["citations"][0]["quote"])
+
+    def test_archived_authenticator_clause_also_supports_the_subscriber_claim(self):
+        result = self.answer("What minimum applies under SP 800-63B to a password chosen by the user?",
+                             [self.authenticator])
+        self.assertEqual(result["status"], "answered")
+        self.assertIn("if chosen by the subscriber", result["citations"][0]["quote"])
+
+    def test_comparison_uses_the_minimum_clause_from_each_edition(self):
+        result = self.answer(self.comparison, [self.verifier, self.final])
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual([citation["revision"] for citation in result["citations"]], ["archived", "current"])
+        self.assertIn("8 characters", result["citations"][0]["quote"])
+        self.assertIn("single-factor authentication", result["citations"][1]["quote"])
+        self.assertIn("minimum of 15 characters", result["citations"][1]["quote"])
+        self.assertNotIn("64 characters", result["citations"][1]["quote"])
+
+    def test_comparison_abstains_when_only_the_final_maximum_is_available(self):
+        maximum = "Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters."
+        self.assertIn(maximum, self.final["text"])
+        result = self.answer(self.comparison, [self.verifier, {**self.final, "text": maximum}])
+        self.assertEqual(result["status"], "insufficient_evidence")
+        self.assertEqual(result["citations"], [])
+
+    def test_comparison_abstains_when_archived_subscriber_clause_is_unavailable(self):
+        self.assertEqual(self.answer(self.comparison, [self.final])["status"], "insufficient_evidence")
+
+    def test_other_password_origins_fall_back(self):
+        result = self.answer("Compare the minimum for a user-chosen password and one chosen randomly under SP 800-63B.",
+                             [self.authenticator])
+        self.assertEqual(result["origin"], "citation_checked")
+
+
 @unittest.skipUnless((ROOT / "data" / DGCA.filename).is_file(), "fetch the pinned DGCA PDF for the aviation cases")
 class DgcaApplicabilityTests(unittest.TestCase):
     @classmethod

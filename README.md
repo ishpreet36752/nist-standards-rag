@@ -71,7 +71,9 @@ python hybrid_eval.py --compare-retrieval --output .runtime/local-hybrid-retriev
 python hybrid_eval.py --variant terminology --output .runtime/local-hybrid-answers.json
 ```
 
-[Retrieval results and end-to-end comparison](eval/HYBRID.md) · [Embedding model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) · [Cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a)
+[Retrieval results and end-to-end comparison](eval/HYBRID.md) · [Follow-up citation support evaluation](eval/CITATIONS.md) · [Embedding model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) · [Cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a)
+
+`hybrid_eval.py --replay-model-arms <run-file> --output <path>` reruns retrieval and the applicability path against previously captured model responses. It checks retrieval-model hashes, the fixture, generation settings, the ranked evidence, and the source snapshots before reusing those responses.
 
 ## Sources
 

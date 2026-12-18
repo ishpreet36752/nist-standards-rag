@@ -1,5 +1,7 @@
 # Revision-aware retrieval evaluation
 
+[Follow-up citation support evaluation](CITATIONS.md)
+
 The experiment reuses the twelve questions, document snapshots, three-chunk context budget, and labels from the [applicability evaluation](APPLICABILITY.md). It measures whether every labeled supporting passage reaches the model. Eleven cases have reference passages. The fictional private-policy question has no source in this corpus. [Complete retrieval traces](hybrid-retrieval-results.json)
 
 ## Retrieval comparison

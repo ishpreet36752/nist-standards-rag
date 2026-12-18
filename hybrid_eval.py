@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--model-dir", type=Path, default=MODEL_DIRECTORY)
     parser.add_argument("--model", default="qwen2.5-1.5b-instruct-q4_k_m")
     parser.add_argument("--endpoint", default="http://127.0.0.1:8817/v1/chat/completions")
+    parser.add_argument("--replay-model-arms", type=Path, help="reuse verified model outputs from the same retrieval and settings")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.fetch_models:
@@ -27,7 +28,12 @@ def main():
     search = RevisionSearch(args.model_dir, STRATEGIES if args.compare_retrieval else (args.variant,))
     metadata = artifact_metadata(args.model_dir)
     args.retrieve_only = args.compare_retrieval
-    args.replay_model_arms = None
+    if args.replay_model_arms:
+        if args.compare_retrieval:
+            parser.error("--replay-model-arms requires an answer run")
+        replay = json.loads(args.replay_model_arms.read_text(encoding="utf-8"))
+        if replay.get("search") != metadata:
+            raise ValueError("Model replay used different search artifacts or settings")
 
     def run_variant(strategy):
         def select(question, library, chunks, index):
