@@ -4,13 +4,22 @@ const repo = 'https://github.com/ishpreet36752/nist-standards-rag/blob/main/';
 const $ = (id) => document.getElementById(id);
 const statuses = {
   answered: 'Answered',
-  needs_clarification: 'Needs a missing fact',
-  insufficient_evidence: 'Needs evidence',
-  unsupported_question: 'Outside local demo scope',
-  verification_failed: 'Withheld by citation check',
+  needs_clarification: 'One fact is missing',
+  insufficient_evidence: 'A source is missing',
+  unsupported_question: 'This version can’t answer that question',
+  verification_failed: 'Couldn’t verify the source',
 };
-const libraries = {nist: 'NIST · Digital sign-in', dgca: 'DGCA · Historical aviation rule'};
-let cases = [];
+const libraries = {nist: 'Sign-in guide (NIST)', dgca: 'Historical airline rule (DGCA)'};
+const approvalStory = {
+  'dgca-approval-unknown': {
+    headline: 'Ask for the approval record',
+    explanation: 'The rule says what happens when the plan is approved. The airline’s record tells us whether and when that happened.',
+  },
+  'dgca-approval-pending': {
+    headline: 'Yes, it can keep using the 2019 rules for now',
+    explanation: 'In this example, the plan is still waiting for approval. The older rules can apply until approval comes through.',
+  },
+};
 let active = null;
 let liveLibraries = [];
 
@@ -47,17 +56,17 @@ function renderResult(title, run, chunks, final = true) {
   }
   card.append(element('p', run.answer, 'result-text'));
   if (run.citations?.length) {
-    const citations = disclosure(`Cited passages (${run.citations.length})`, true);
+    const citations = disclosure(`Sources used in the answer (${run.citations.length})`, true);
     for (const citation of run.citations) {
       citations.append(element('blockquote', citation.quote), sourceLink(citation));
     }
     card.append(citations);
   }
-  const evidence = disclosure(`Retrieved passages (${run.evidence.length})`);
+  const evidence = disclosure(`Text the assistant found (${run.evidence.length})`);
   for (const hit of run.evidence) {
     const passage = element('details', '', 'passage');
-    passage.append(element('summary', `${hit.rank}. ${hit.id}`),
-      element('p', hit.text || chunks[hit.id]), sourceLink(hit));
+    passage.append(element('summary', `${hit.rank}. ${hit.publication}, page ${hit.pdf_page}`),
+      element('p', hit.text || chunks[hit.id]), sourceLink(hit), element('p', `Passage ID: ${hit.id}`, 'passage-id'));
     evidence.append(passage);
   }
   if (!run.evidence.length) evidence.append(element('p', 'No passages returned.'));
@@ -67,7 +76,7 @@ function renderResult(title, run, chunks, final = true) {
     facts.append(element('pre', JSON.stringify(run.facts, null, 2)));
     card.append(facts);
   }
-  if (run.log) card.append(link('Open the full run log', repo + run.log, 'run-log'));
+  if (run.log) card.append(link('Open the full test record', repo + run.log, 'run-log'));
   return card;
 }
 
@@ -86,11 +95,24 @@ function selectCase(record, chunks, updateLink = true) {
   $('case-library').textContent = libraries[record.library];
   $('case-title').textContent = record.label;
   $('case-question').textContent = record.question;
-  $('answers').replaceChildren(renderResult('Original baseline', record.baseline, chunks, false),
-    renderResult('Final response', record.final, chunks));
+  $('answers').replaceChildren(renderResult('What it said the first time', record.baseline, chunks, false),
+    renderResult('What it said after the changes', record.final, chunks));
   $('request-example').textContent = JSON.stringify({library: record.library, question: record.question}, null, 2);
   if (updateLink) history.replaceState(null, '', `#${record.id}`);
   syncLiveForm();
+}
+
+function selectStory(id) {
+  $('story-headline').textContent = approvalStory[id].headline;
+  $('story-explanation').textContent = approvalStory[id].explanation;
+  for (const button of $('story-choices').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.story === id));
+  }
+}
+
+function openExamples() {
+  $('saved-examples').open = true;
+  $('cases').scrollIntoView();
 }
 
 async function loadReplay() {
@@ -98,26 +120,56 @@ async function loadReplay() {
     const response = await fetch('./cases.json');
     if (!response.ok) throw new Error('Unable to open the case data.');
     const data = await response.json();
-    cases = data.cases;
+    const cases = data.cases;
+    const byId = new Map(cases.map((record) => [record.id, record]));
     for (const record of cases) {
       const button = element('button', record.label);
       button.type = 'button';
       button.dataset.case = record.id;
-      button.addEventListener('click', () => selectCase(record, data.chunks));
+      button.addEventListener('click', () => {
+        selectCase(record, data.chunks);
+        if (record.id in approvalStory) selectStory(record.id);
+        if (window.matchMedia('(max-width: 575px)').matches) $('original-question').focus();
+      });
       $(`${record.library}-cases`).append(button);
     }
-    const openHash = () => {
-      const linked = cases.find((record) => `#${record.id}` === location.hash);
-      if (linked) selectCase(linked, data.chunks, false);
-      return linked;
-    };
-    if (!openHash()) selectCase(cases[0], data.chunks, false);
-    window.addEventListener('hashchange', openHash);
+    for (const button of $('story-choices').querySelectorAll('button')) {
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        selectStory(button.dataset.story);
+        selectCase(byId.get(button.dataset.story), data.chunks);
+      });
+    }
+    $('story-evidence').addEventListener('click', (event) => {
+      event.preventDefault();
+      const choice = $('story-choices').querySelector('[aria-pressed="true"]');
+      selectCase(byId.get(choice.dataset.story), data.chunks);
+      openExamples();
+      $('saved-examples').querySelector('summary').focus({preventScroll: true});
+    });
     $('load-note').hidden = true;
     $('workbench').hidden = false;
-    if (cases.some((record) => `#${record.id}` === location.hash)) $('cases').scrollIntoView();
+    selectCase(byId.get('dgca-approval-unknown'), data.chunks, false);
+    const openHash = () => {
+      const id = location.hash.slice(1);
+      if (byId.has(id)) {
+        selectCase(byId.get(id), data.chunks, false);
+        if (id in approvalStory) {
+          selectStory(id);
+          $('walkthrough').scrollIntoView();
+        } else {
+          openExamples();
+        }
+      } else if (id === 'cases') {
+        openExamples();
+      } else if (id === 'integration') {
+        $('developer-guide').open = true;
+      }
+    };
+    openHash();
+    window.addEventListener('hashchange', openHash);
   } catch (error) {
-    $('load-note').textContent = 'Could not load the replay cases. Try reloading the page or open the run logs in the repository.';
+    $('load-note').textContent = 'Couldn’t load the saved examples. Reload the page or see the test records below.';
   }
 }
 
@@ -133,8 +185,8 @@ async function enableLiveForm() {
       option.value = library;
       $('library').append(option);
     }
-    const search = settings.retrieval === 'hybrid' ? 'Hybrid search' : 'Edition-scoped keyword search';
-    $('live-settings').textContent = `${search}. ${settings.model_fallback ? 'Model fallback enabled.' : 'Uses the reviewed rules.'}`;
+    const search = settings.retrieval === 'hybrid' ? 'Searches for matching words and related ideas.' : 'Searches for matching words in the requested edition.';
+    $('live-settings').textContent = `${search} ${settings.model_fallback ? 'The model can also answer questions outside the reviewed rules.' : 'This mode answers questions covered by the reviewed rules.'}`;
     syncLiveForm();
     $('live-form').hidden = false;
   } catch (error) {
@@ -146,7 +198,7 @@ $('live-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const request = {library: $('library').value, question: $('question').value};
   $('run-live').disabled = true;
-  $('live-note').textContent = 'Searching the selected library…';
+  $('live-note').textContent = 'Looking through the documents…';
   $('live-result').replaceChildren();
   try {
     const response = await fetch('./api/answer', {
@@ -154,8 +206,8 @@ $('live-form').addEventListener('submit', async (event) => {
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error);
-    $('live-result').append(renderResult('Live response', result, {}));
-    $('live-note').textContent = `Query completed for “${request.question}”`;
+    $('live-result').append(renderResult('Answer to your question', result, {}));
+    $('live-note').textContent = `Answer ready for “${request.question}”`;
   } catch (error) {
     $('live-note').textContent = error.message || 'The live request failed.';
   } finally {

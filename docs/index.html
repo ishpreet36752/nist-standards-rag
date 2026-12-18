@@ -3,84 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Replay a regulatory RAG experiment with exact answers, sources, and a local integration API.">
-  <title>When the right rule isn’t enough · Regulatory RAG demo</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="demo.js"></script>
+  <meta name="description" content="See how a document assistant handles an airline rule when one fact is missing.">
+  <title>Can the airline keep using the old rule?</title>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script defer src="demo.js?v=2"></script>
 </head>
 <body>
   <header class="hero">
     <div class="container">
       <nav aria-label="Page" class="bar">
-        <a class="identity" href="./"><span class="mark" aria-hidden="true">§</span> Regulatory RAG demo</a>
-        <div class="bar-links"><a href="#cases">Try the cases</a><a href="#integration">Integration</a></div>
+        <a class="identity" href="./"><span class="mark" aria-hidden="true">§</span> Document assistant demo</a>
+        <div class="bar-links"><a href="#cases">Test examples</a><a href="#integration">For developers</a></div>
       </nav>
       <div class="hero-copy">
-        <h1>When the right rule<br>isn’t enough</h1>
-        <p>See the passages a document assistant found, the answer it gave, and what changed after I added checks for when a rule applies.</p>
-        <a class="start" href="#cases">Explore the cases <span aria-hidden="true">↓</span></a>
+        <h1>Can the airline keep using the old rule?</h1>
+        <p>An airline wants to know which rules to follow for how long its crew can work. The answer depends on whether its new plan has been approved.</p>
       </div>
-      <dl class="summary">
-        <div><dt>Questions you can replay</dt><dd>12</dd></div>
-        <div><dt>Correct decisions on this test set</dt><dd>12 / 12</dd></div>
-        <div><dt>Public source libraries</dt><dd>NIST + DGCA</dd></div>
-      </dl>
     </div>
   </header>
   <main class="container">
-    <section id="cases" aria-labelledby="cases-title">
-      <div class="section-lead">
-        <h2 id="cases-title">Replay the experiments</h2>
-        <p>Choose a question to compare the saved answers and inspect exactly what each version retrieved. The aviation cases use a historical rule and a hypothetical operator.</p>
-      </div>
-      <p id="load-note" role="status">Loading the saved runs…</p>
-      <noscript><p>Enable JavaScript to explore the saved cases, or read the <a href="https://github.com/ishpreet36752/nist-standards-rag/blob/main/ASSIGNMENT.md">assignment write-up</a>.</p></noscript>
-      <div class="workbench" id="workbench" hidden>
-        <aside class="scenarios" aria-label="Choose a test case">
-          <div class="case-group"><h3>Aviation</h3><div id="dgca-cases"></div></div>
-          <div class="case-group"><h3>Digital sign-in</h3><div id="nist-cases"></div></div>
-        </aside>
-        <div class="inspection" id="inspection" aria-live="polite" aria-atomic="false">
-          <div class="question"><p class="eyebrow" id="case-library"></p><h3 id="case-title"></h3><p id="case-question"></p></div>
-          <div id="answers" class="answers"></div>
+    <section class="walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
+      <div class="story-rule">
+        <div>
+          <h2 id="walkthrough-title">What the rule says</h2>
+          <p>In this historical example, the airline could keep using the 2019 rules until its new plan was approved.</p>
         </div>
+        <a href="https://www.dgca.gov.in/digigov-portal/Upload?attachId=L9H5swpjrIPPIVu9QR7XQg%3D%3D&amp;flag=iframeAttachView#page=2">See the rule on page 2</a>
       </div>
+      <div class="story-choice">
+        <h3>What does the airline know about its approval?</h3>
+        <div class="choices" id="story-choices" role="group" aria-label="Choose the approval status">
+          <button type="button" data-story="dgca-approval-unknown" aria-pressed="true" disabled>We don’t know yet</button>
+          <button type="button" data-story="dgca-approval-pending" aria-pressed="false" disabled>Still waiting for approval</button>
+        </div>
+        <div class="story-answer" id="story-answer" aria-live="polite">
+          <h3 id="story-headline">Ask for the approval record</h3>
+          <p id="story-explanation">The rule says what happens when the plan is approved. The airline’s record tells us whether and when that happened.</p>
+        </div>
+        <a class="story-evidence" id="story-evidence" href="#cases">See the actual answers from this test <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="story-note">This is a saved test using a past rule and an imaginary airline.</p>
+    </section>
+    <section class="simple-story" aria-labelledby="simple-title">
+      <h2 id="simple-title">Why I built it this way</h2>
+      <p>You ask a question. The assistant searches the rulebooks, reads the passages it finds, and uses them to answer.</p>
+      <p>In the original test I asked if an eight-character password was enough when people could sign in with a password alone. The assistant found the sentence that required <strong>15 characters</strong>. Its answer focused on a nearby sentence about how long a password the system should accept.</p>
+      <p>I changed it to <strong>find the rule, check when it applies, and show the sentence behind the answer</strong>. In the airline test, the first version said the rule alone was enough. The revised version asked to see the approval record.</p>
+      <a id="password-evidence" href="#optional-mfa">See the original password test</a>
+    </section>
+    <section id="cases" aria-labelledby="cases-title">
+      <details class="advanced" id="saved-examples">
+        <summary><span id="cases-title">See the original answers and all 12 examples</span></summary>
+        <p class="examples-intro">Pick an example to see the exact question, what the assistant said before and after the changes, and the pages it used. The revised assistant handled all 12 of these saved test questions correctly. I used those same questions to guide the changes.</p>
+        <p id="load-note" role="status">Loading the saved examples…</p>
+        <noscript><p>Enable JavaScript to explore the examples or read the <a href="https://github.com/ishpreet36752/nist-standards-rag/blob/main/ASSIGNMENT.md">written walkthrough</a>.</p></noscript>
+        <div class="workbench" id="workbench" hidden>
+          <aside class="scenarios" aria-label="Choose a test example">
+            <div class="case-group"><h3>Airline rules</h3><div id="dgca-cases"></div></div>
+            <div class="case-group"><h3>Sign-in rules</h3><div id="nist-cases"></div></div>
+          </aside>
+          <div class="inspection" id="inspection" aria-live="polite" aria-atomic="false">
+            <div class="question" id="original-question" tabindex="-1"><p class="eyebrow" id="case-library"></p><h3 id="case-title"></h3><p id="case-question"></p></div>
+            <div id="answers" class="answers"></div>
+          </div>
+        </div>
+      </details>
     </section>
     <section class="integration" id="integration" aria-labelledby="integration-title">
-      <div class="section-lead">
-        <h2 id="integration-title">Try it with your own question</h2>
-        <p>Run the API locally for fresh questions against the same public PDFs. It returns an answer status, the relevant facts, the citations, and the ranked passages as JSON.</p>
-      </div>
-      <div class="integration-grid">
-        <div class="integration-card">
-          <h3>Run the local service</h3>
-          <pre><code>python -m pip install -r requirements.txt
+      <details class="advanced" id="developer-guide">
+        <summary><span id="integration-title">For developers at Polaris</span></summary>
+        <p class="examples-intro">The examples above use saved answers. To ask a new question, run the assistant on your own computer. The setup guide also shows how to connect it to an existing document search.</p>
+        <div class="integration-grid">
+          <div class="integration-card">
+            <h3>Run the assistant locally</h3>
+            <pre><code>python -m pip install -r requirements.txt
 python demo_server.py</code></pre>
-          <p>Open <code>127.0.0.1:8000</code> for the live form. The integration guide covers the aviation PDF, request and response fields, and where to connect your own document search.</p>
-          <a class="button" href="https://github.com/ishpreet36752/nist-standards-rag/blob/main/INTEGRATION.md">Read the integration guide <span aria-hidden="true">↗</span></a>
+            <p>Then open <code>127.0.0.1:8000</code>. The guide explains how to add the historical aviation document.</p>
+            <a class="button" href="https://github.com/ishpreet36752/nist-standards-rag/blob/main/INTEGRATION.md">Open the setup and integration guide <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="integration-card">
+            <h3>Example request</h3>
+            <p>Send the selected question to <code>POST /api/answer</code>.</p>
+            <pre id="request-example" tabindex="0" aria-label="Example request">Select a saved example to see its request.</pre>
+          </div>
         </div>
-        <div class="integration-card">
-          <h3>Example API request</h3>
-          <p>Use the selected example with <code>POST /api/answer</code>.</p>
-          <pre id="request-example" tabindex="0" aria-label="Example request">Select a saved case to see its request.</pre>
-        </div>
-      </div>
-      <form id="live-form" class="live-form" hidden>
-        <h3>Live local query</h3>
-        <p id="live-settings"></p>
-        <label for="library">Library</label>
-        <select id="library"></select>
-        <label for="question">Question</label>
-        <textarea id="question" required rows="4" maxlength="2000"></textarea>
-        <button type="submit" id="run-live">Run live query <span aria-hidden="true">→</span></button>
-        <p id="live-note" role="status"></p>
-        <div id="live-result" aria-live="polite"></div>
-      </form>
+        <form id="live-form" class="live-form" hidden>
+          <h3>Ask a new question</h3>
+          <p id="live-settings"></p>
+          <label for="library">Which documents should it use?</label>
+          <select id="library"></select>
+          <label for="question">Question</label>
+          <textarea id="question" required rows="4" maxlength="2000"></textarea>
+          <button type="submit" id="run-live">Ask the assistant <span aria-hidden="true">→</span></button>
+          <p id="live-note" role="status"></p>
+          <div id="live-result" aria-live="polite"></div>
+        </form>
+      </details>
     </section>
   </main>
   <footer class="container footer">
-    <a href="https://github.com/ishpreet36752/nist-standards-rag/blob/main/ASSIGNMENT.pdf">Assignment PDF</a>
-    <a href="https://github.com/ishpreet36752/nist-standards-rag">Source code and run logs</a>
+    <a href="https://github.com/ishpreet36752/nist-standards-rag/blob/main/ASSIGNMENT.pdf">Read the assignment PDF</a>
+    <a href="https://github.com/ishpreet36752/nist-standards-rag">Source code and test records</a>
   </footer>
 </body>
 </html>

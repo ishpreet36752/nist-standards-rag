@@ -1,6 +1,8 @@
-# Regulatory RAG demo and integration guide
+# Try and connect the document assistant
 
-The [public demo](https://ishpreet36752.github.io/nist-standards-rag/) compares the exact baseline and final responses from twelve saved runs. Expand either answer’s retrieved passages to inspect the evidence that version received. The aviation cases use a pinned historical DGCA snapshot and a hypothetical operator. The public page replays recorded cases in the browser.
+Start with the [public walkthrough](https://ishpreet36752.github.io/nist-standards-rag/). An airline wants to know if it can keep using an older rule. Switch between **We don’t know yet** and **Still waiting for approval** to see how knowing one fact changes the answer. Under **See the original answers and all 12 examples**, you can read what the assistant actually said and the passages it saw. These examples use saved answers, a past rule, and an imaginary airline.
+
+To try a new question, run the assistant on your computer. If your team already has a document search tool, [Connect to an existing document system](#connect-to-an-existing-document-system) shows how to pass its results to the assistant and display the answer beside its source.
 
 ## Run live queries locally
 
